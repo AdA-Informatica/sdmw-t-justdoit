@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SDWM App"
+rootProject.name = "SDMW App"
 include(":app")
  
