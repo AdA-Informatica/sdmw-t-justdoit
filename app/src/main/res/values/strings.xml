@@ -40,4 +40,10 @@
     <string name="event_item_one">Event 1 - 01-01-2023 - Location 1</string>
     <string name="event_item_two">Event 2 - 02-01-2023 - Location 2</string>
     <string name="event_item_three">Event 3 - 03-01-2023 - Location 3</string>
+
+    <string name="filter_title">Filter</string>
+    <string name="filter_gemeente_hint">Gemeente</string>
+    <string name="filter_datum_hint">Datum</string>
+    <string name="filter_type_hint">Type</string>
+    <string name="filter_apply_button">Toepassen</string>
 </resources>

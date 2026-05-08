@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SDMWApp">
         <activity
+            android:name=".FilterActivity"
+            android:exported="false" />
+        <activity
             android:name=".EventsActivity"
             android:exported="false" />
         <activity
