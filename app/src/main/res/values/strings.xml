@@ -77,4 +77,10 @@
     <string name="profile_contact_title">Contact</string>
     <string name="profile_contact_text">Heb jij interesse in wat SDMW jou nog meer kan bieden? Neem dan contact op met de knop hieronder.</string>
     <string name="profile_contact_button">Contact opnemen</string>
+
+    <string name="contact_title">Contact Form</string>
+    <string name="contact_name_hint">Naam</string>
+    <string name="contact_email_hint">Email</string>
+    <string name="contact_message_hint">Bericht</string>
+    <string name="contact_send_button">Versturen</string>
 </resources>
