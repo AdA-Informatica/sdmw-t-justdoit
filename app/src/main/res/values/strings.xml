@@ -69,4 +69,12 @@
     <string name="profile_badge_three">Discipline</string>
     <string name="profile_interests_title">Mijn interesses</string>
     <string name="profile_interests_text">Je hebt interesse getoond in MDT Missie en SDMW Beleefdag.</string>
+
+    <string name="profile_my_events_title">Mijn Events</string>
+    <string name="profile_event_one">Event 1 - 01-01-2023 - Location 1</string>
+    <string name="profile_event_two">Event 2 - 02-01-2023 - Location 2</string>
+    <string name="profile_event_three">Event 3 - 03-01-2023 - Location 3</string>
+    <string name="profile_contact_title">Contact</string>
+    <string name="profile_contact_text">Heb jij interesse in wat SDMW jou nog meer kan bieden? Neem dan contact op met de knop hieronder.</string>
+    <string name="profile_contact_button">Contact opnemen</string>
 </resources>
