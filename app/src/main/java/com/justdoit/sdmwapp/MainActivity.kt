@@ -18,4 +18,21 @@ class MainActivity : AppCompatActivity() {
             insets
         }
     }
+
+    fun bottomNavBar(user: User) {
+        val bnb: BottomNavigationView = findViewById(R.id.bottom_nav_bar)
+
+        if (user.permission == "admin") {
+            bnb.menu.removeItem(R.id.bni_3_profile)
+            bnb.menu.removeItem(R.id.bni_4_group)
+        }
+        else if (user.permission == "begeleider" or user.group != null){
+            bnb.menu.removeItem(R.id.bni_3_profile)
+            bnb.menu.removeItem(R.id.bni_5_admin)
+        }
+        else {
+            bnb.menu.removeItem(R.id.bni_4_group)
+            bnb.menu.removeItem(R.id.bni_5_admin)
+        }
+    }
 }
