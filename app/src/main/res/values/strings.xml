@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">SDMW App</string>
+    <string name="bottom_nav_item_1">Info</string>
+    <string name="bottom_nav_item_2">Events</string>
+    <string name="bottom_nav_item_3">Profiel</string>
+    <string name="bottom_nav_item_4">Groep</string>
+    <string name="bottom_nav_item_5">Admin</string>
 </resources>

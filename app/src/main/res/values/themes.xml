@@ -7,20 +7,19 @@
 
     <style name="Theme.SDMWApp" parent="Base.Theme.SDMWApp" />
 
-
-    <style name="TextAppearance.SdmwApp.Title">
+    <style name="TextAppearance.SdmwApp.Title" parent="android:TextAppearance">
         <item name="android:textSize">30sp</item>
         <item name="android:fontFamily">@font/roboto</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.SdmwApp.Subtitle">
+    <style name="TextAppearance.SdmwApp.Subtitle" parent="android:TextAppearance">
         <item name="android:textSize">24sp</item>
         <item name="android:fontFamily">@font/roboto</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="TextAppearance.SdmwApp.Text">
+    <style name="TextAppearance.SdmwApp.Text" parent="android:TextAppearance">
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@font/segoeui</item>
     </style>
