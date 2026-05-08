@@ -46,4 +46,16 @@
     <string name="filter_datum_hint">Datum</string>
     <string name="filter_type_hint">Type</string>
     <string name="filter_apply_button">Toepassen</string>
+
+    <string name="event_detail_title">Event details</string>
+    <string name="event_detail_subtitle">SDMW Beleefdag - Breda</string>
+    <string name="event_program_title">Programma</string>
+    <string name="event_program_text">09:00 Ontvangst&#10;10:00 Introductie SDMW&#10;11:00 Sportactiviteit&#10;12:30 Pauze&#10;13:00 Groepsopdracht&#10;15:00 Afsluiting</string>
+    <string name="event_location_title">Locatie</string>
+    <string name="event_location_text">Sportpark Breda, voorbeeldstraat 12</string>
+    <string name="event_practical_info_title">Praktische info</string>
+    <string name="event_practical_info_text">Neem sportkleding, water en een geldig legitimatiebewijs mee.</string>
+    <string name="event_highlights_title">Highlights en updates</string>
+    <string name="event_highlights_text">Tijdens dit event leer je samenwerken, discipline opbouwen en kennismaken met SDMW.</string>
+    <string name="btn_show_interest">Interesse tonen</string>
 </resources>
