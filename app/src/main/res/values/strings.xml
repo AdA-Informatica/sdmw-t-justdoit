@@ -30,4 +30,8 @@
     <string name="login_password_hint">Wachtwoord</string>
     <string name="register_button">Registreren</string>
     <string name="register_later">Registreren komt later</string>
+
+    <string name="register_title">Registreren</string>
+    <string name="register_username_hint">Gebruikersnaam</string>
+    <string name="register_password_hint">Wachtwoord</string>
 </resources>
