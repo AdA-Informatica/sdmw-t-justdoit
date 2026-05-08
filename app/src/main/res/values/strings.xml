@@ -34,4 +34,10 @@
     <string name="register_title">Registreren</string>
     <string name="register_username_hint">Gebruikersnaam</string>
     <string name="register_password_hint">Wachtwoord</string>
+
+    <string name="events_title">Events</string>
+    <string name="filter_button">Filter</string>
+    <string name="event_item_one">Event 1 - 01-01-2023 - Location 1</string>
+    <string name="event_item_two">Event 2 - 02-01-2023 - Location 2</string>
+    <string name="event_item_three">Event 3 - 03-01-2023 - Location 3</string>
 </resources>
