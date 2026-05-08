@@ -58,4 +58,15 @@
     <string name="event_highlights_title">Highlights en updates</string>
     <string name="event_highlights_text">Tijdens dit event leer je samenwerken, discipline opbouwen en kennismaken met SDMW.</string>
     <string name="btn_show_interest">Interesse tonen</string>
+
+    <string name="profile_title">Profiel</string>
+    <string name="profile_name">Naam: Gebruiker</string>
+    <string name="profile_progress_title">Voortgang</string>
+    <string name="profile_progress_text">40% voltooid</string>
+    <string name="profile_badges_title">Badges</string>
+    <string name="profile_badge_one">Starter</string>
+    <string name="profile_badge_two">Teamwork</string>
+    <string name="profile_badge_three">Discipline</string>
+    <string name="profile_interests_title">Mijn interesses</string>
+    <string name="profile_interests_text">Je hebt interesse getoond in MDT Missie en SDMW Beleefdag.</string>
 </resources>
