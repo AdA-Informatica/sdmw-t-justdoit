@@ -92,4 +92,7 @@
     <string name="login_required_profile_message">Log eerst in om je profiel te bekijken</string>
     <string name="interest_saved_message">Interesse opgeslagen</string>
     <string name="contact_form_sent_message">Contactformulier verzonden</string>
+
+    <string name="logout_button">Uitloggen</string>
+    <string name="logout_success_message">Je bent uitgelogd</string>
 </resources>

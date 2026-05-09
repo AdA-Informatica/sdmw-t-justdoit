@@ -207,6 +207,16 @@
                 android:text="@string/profile_contact_button"
                 android:textColor="@color/white" />
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogout"
+                android:layout_width="220dp"
+                android:layout_height="47dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/btn_secondary_shape"
+                android:text="@string/logout_button"
+                android:textColor="@color/white" />
+
 
 
         </LinearLayout>
