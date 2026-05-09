@@ -21,7 +21,7 @@ class RegisterActivity : AppCompatActivity() {
         val navProfile: LinearLayout = findViewById(R.id.navProfile)
 
         btnRegisterSubmit.setOnClickListener {
-            Toast.makeText(this, "Registratie opgeslagen", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.register_saved_message), Toast.LENGTH_SHORT).show()
 
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
@@ -33,11 +33,11 @@ class RegisterActivity : AppCompatActivity() {
         }
 
         navEvents.setOnClickListener {
-            Toast.makeText(this, "Log eerst in om events te bekijken", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.login_required_events_message), Toast.LENGTH_SHORT).show()
         }
 
         navProfile.setOnClickListener {
-            Toast.makeText(this, "Log eerst in om je profiel te bekijken", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.login_required_profile_message), Toast.LENGTH_SHORT).show()
         }
     }
 }
