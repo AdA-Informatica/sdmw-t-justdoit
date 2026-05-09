@@ -21,7 +21,7 @@ class ContactActivity : AppCompatActivity() {
         val navProfile: LinearLayout = findViewById(R.id.navProfile)
 
         btnSendContact.setOnClickListener {
-            Toast.makeText(this, "Contactformulier verzonden", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.contact_form_sent_message), Toast.LENGTH_SHORT).show()
 
             startActivity(Intent(this, ProfileActivity::class.java))
             finish()
