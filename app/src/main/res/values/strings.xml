@@ -83,4 +83,13 @@
     <string name="contact_email_hint">Email</string>
     <string name="contact_message_hint">Bericht</string>
     <string name="contact_send_button">Versturen</string>
+
+    <!-- Navigation / temporary messages -->
+    <string name="already_on_info_page">Je bent al op de info pagina</string>
+    <string name="login_success_message">Je bent ingelogd</string>
+    <string name="register_saved_message">Registratie opgeslagen</string>
+    <string name="login_required_events_message">Log eerst in om events te bekijken</string>
+    <string name="login_required_profile_message">Log eerst in om je profiel te bekijken</string>
+    <string name="interest_saved_message">Interesse opgeslagen</string>
+    <string name="contact_form_sent_message">Contactformulier verzonden</string>
 </resources>

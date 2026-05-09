@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
         val navProfile: LinearLayout = findViewById(R.id.navProfile)
 
         navInfo.setOnClickListener {
-            Toast.makeText(this, "Je bent al op de info pagina", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.already_on_info_page), Toast.LENGTH_SHORT).show()
         }
 
         navEvents.setOnClickListener {
