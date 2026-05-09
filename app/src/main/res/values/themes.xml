@@ -26,4 +26,12 @@
         <item name="android:fontFamily">@font/segoeui</item>
     </style>
 
+
+    <style name="Widget.App.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:shape">oval</item>
+        <item name="android:width">32dp</item>
+        <item name="android:height">32dp</item>
+        <item name="android:color">@color/yellow</item>
+    </style>
+
 </resources>
