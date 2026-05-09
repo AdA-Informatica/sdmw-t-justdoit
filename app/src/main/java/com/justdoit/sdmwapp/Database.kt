@@ -163,7 +163,7 @@ class Database() {
                                 name = rs.getString("name"),
                                 date = rs.getString("date"),
                                 municipality = rs.getString("municipality"),
-                                adress = rs.getString("address"),
+                                address = rs.getString("address"),
                                 programInfo = rs.getString("program_info"),
                                 practicalInfo = rs.getString("practical_info")
                             )
