@@ -14,25 +14,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SDMWApp">
         <activity
-            android:name=".ContactActivity"
+            android:name=".fragments.ContactActivity"
             android:exported="false" />
         <activity
-            android:name=".ProfileActivity"
+            android:name=".fragments.ProfileActivity"
             android:exported="false" />
         <activity
-            android:name=".EventDetailActivity"
+            android:name=".fragments.EventDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".FilterActivity"
+            android:name=".fragments.FilterActivity"
             android:exported="false" />
         <activity
-            android:name=".EventsActivity"
+            android:name=".fragments.EventsActivity"
             android:exported="false" />
         <activity
-            android:name=".RegisterActivity"
+            android:name=".fragments.RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".fragments.LoginActivity"
             android:exported="false" />
         <activity
             android:name=".LoadingActivity"
