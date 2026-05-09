@@ -1,11 +1,11 @@
 package com.justdoit.sdmwapp
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
+import com.justdoit.sdmwapp.fragments.FragmentHostActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,19 +32,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnEvents.setOnClickListener {
-            if (isLoggedIn()) {
-                startActivity(Intent(this, EventsActivity::class.java))
+            val destination = if (isLoggedIn()) {
+                FragmentHostActivity.Destination.EVENTS
             } else {
-                startActivity(Intent(this, LoginActivity::class.java))
+                FragmentHostActivity.Destination.LOGIN
             }
+            startActivity(FragmentHostActivity.createIntent(this, destination))
         }
 
         btnProfile.setOnClickListener {
-            if (isLoggedIn()) {
-                startActivity(Intent(this, ProfileActivity::class.java))
+            val destination = if (isLoggedIn()) {
+                FragmentHostActivity.Destination.PROFILE
             } else {
-                startActivity(Intent(this, LoginActivity::class.java))
+                FragmentHostActivity.Destination.LOGIN
             }
+            startActivity(FragmentHostActivity.createIntent(this, destination))
         }
 
         navInfo.setOnClickListener {
@@ -52,19 +54,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         navEvents.setOnClickListener {
-            if (isLoggedIn()) {
-                startActivity(Intent(this, EventsActivity::class.java))
+            val destination = if (isLoggedIn()) {
+                FragmentHostActivity.Destination.EVENTS
             } else {
-                startActivity(Intent(this, LoginActivity::class.java))
+                FragmentHostActivity.Destination.LOGIN
             }
+            startActivity(FragmentHostActivity.createIntent(this, destination))
         }
 
         navProfile.setOnClickListener {
-            if (isLoggedIn()) {
-                startActivity(Intent(this, ProfileActivity::class.java))
+            val destination = if (isLoggedIn()) {
+                FragmentHostActivity.Destination.PROFILE
             } else {
-                startActivity(Intent(this, LoginActivity::class.java))
+                FragmentHostActivity.Destination.LOGIN
             }
+            startActivity(FragmentHostActivity.createIntent(this, destination))
         }
     }
 }
