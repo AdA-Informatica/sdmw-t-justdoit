@@ -1,20 +1,55 @@
 package com.justdoit.sdmwapp
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.appcompat.widget.AppCompatButton
 
 class EventsActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
         setContentView(R.layout.activity_events)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        val btnFilter: AppCompatButton = findViewById(R.id.btnFilter)
+
+        val eventItemOne: TextView = findViewById(R.id.eventItemOne)
+        val eventItemTwo: TextView = findViewById(R.id.eventItemTwo)
+        val eventItemThree: TextView = findViewById(R.id.eventItemThree)
+
+        val navInfo: LinearLayout = findViewById(R.id.navInfo)
+        val navEvents: LinearLayout = findViewById(R.id.navEvents)
+        val navProfile: LinearLayout = findViewById(R.id.navProfile)
+
+        btnFilter.setOnClickListener {
+            startActivity(Intent(this, FilterActivity::class.java))
+        }
+
+        eventItemOne.setOnClickListener {
+            startActivity(Intent(this, EventDetailActivity::class.java))
+        }
+
+        eventItemTwo.setOnClickListener {
+            startActivity(Intent(this, EventDetailActivity::class.java))
+        }
+
+        eventItemThree.setOnClickListener {
+            startActivity(Intent(this, EventDetailActivity::class.java))
+        }
+
+        navInfo.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+        }
+
+        navEvents.setOnClickListener {
+            // Je bent al op de events pagina
+        }
+
+        navProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
     }
 }
