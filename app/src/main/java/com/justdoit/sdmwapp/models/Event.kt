@@ -8,4 +8,4 @@ data class Event(
     val address: String,
     val programInfo: String,
     val practicalInfo: String
-)
+): java.io.Serializable
