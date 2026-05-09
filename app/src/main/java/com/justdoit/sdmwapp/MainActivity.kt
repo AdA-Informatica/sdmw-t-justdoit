@@ -1,11 +1,10 @@
 package com.justdoit.sdmwapp
 
 import android.os.Bundle
-import android.widget.LinearLayout
-import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.AppCompatButton
-import com.justdoit.sdmwapp.fragments.FragmentHostActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -16,59 +15,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-
-        val btnWhatIsSdmw: AppCompatButton = findViewById(R.id.btnWhatIsSdmw)
-        val btnEvents: AppCompatButton = findViewById(R.id.btnEvents)
-        val btnProfile: AppCompatButton = findViewById(R.id.btnProfile)
-
-        val navInfo: LinearLayout = findViewById(R.id.navInfo)
-        val navEvents: LinearLayout = findViewById(R.id.navEvents)
-        val navProfile: LinearLayout = findViewById(R.id.navProfile)
-
-        btnWhatIsSdmw.setOnClickListener {
-            Toast.makeText(this, getString(R.string.already_on_info_page), Toast.LENGTH_SHORT).show()
-        }
-
-        btnEvents.setOnClickListener {
-            val destination = if (isLoggedIn()) {
-                FragmentHostActivity.Destination.EVENTS
-            } else {
-                FragmentHostActivity.Destination.LOGIN
-            }
-            startActivity(FragmentHostActivity.createIntent(this, destination))
-        }
-
-        btnProfile.setOnClickListener {
-            val destination = if (isLoggedIn()) {
-                FragmentHostActivity.Destination.PROFILE
-            } else {
-                FragmentHostActivity.Destination.LOGIN
-            }
-            startActivity(FragmentHostActivity.createIntent(this, destination))
-        }
-
-        navInfo.setOnClickListener {
-            Toast.makeText(this, getString(R.string.already_on_info_page), Toast.LENGTH_SHORT).show()
-        }
-
-        navEvents.setOnClickListener {
-            val destination = if (isLoggedIn()) {
-                FragmentHostActivity.Destination.EVENTS
-            } else {
-                FragmentHostActivity.Destination.LOGIN
-            }
-            startActivity(FragmentHostActivity.createIntent(this, destination))
-        }
-
-        navProfile.setOnClickListener {
-            val destination = if (isLoggedIn()) {
-                FragmentHostActivity.Destination.PROFILE
-            } else {
-                FragmentHostActivity.Destination.LOGIN
-            }
-            startActivity(FragmentHostActivity.createIntent(this, destination))
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
     }
 }
