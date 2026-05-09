@@ -29,7 +29,7 @@ class LoginActivity : AppCompatActivity() {
         btnLogin.setOnClickListener {
             setLoggedIn()
 
-            Toast.makeText(this, "Je bent ingelogd", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.login_success_message), Toast.LENGTH_SHORT).show()
 
             startActivity(Intent(this, MainActivity::class.java))
             finish()
@@ -45,11 +45,11 @@ class LoginActivity : AppCompatActivity() {
         }
 
         navEvents.setOnClickListener {
-            Toast.makeText(this, "Log eerst in om events te bekijken", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.login_required_events_message), Toast.LENGTH_SHORT).show()
         }
 
         navProfile.setOnClickListener {
-            Toast.makeText(this, "Log eerst in om je profiel te bekijken", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.login_required_profile_message), Toast.LENGTH_SHORT).show()
         }
     }
 }
