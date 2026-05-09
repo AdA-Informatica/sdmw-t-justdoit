@@ -18,37 +18,45 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:id="@+id/appNameContainer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/txtSdmw"
-                style="@style/TextAppearance.SdmwApp.Title"
+                android:id="@+id/appNameContainer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/sdmw"
-                android:textColor="@color/yellow" />
+                android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/txtApp"
-                style="@style/TextAppearance.SdmwApp.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/app"
-                android:textColor="@color/yellow" />
+                    android:id="@+id/txtSdmw"
+                    style="@style/TextAppearance.SdmwApp.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sdmw"
+                    android:textColor="@color/yellow" />
+
+            <TextView
+                    android:id="@+id/txtApp"
+                    style="@style/TextAppearance.SdmwApp.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app"
+                    android:textColor="@color/yellow" />
 
         </LinearLayout>
 
         <TextView
-            android:id="@+id/txtLoading"
-            style="@style/TextAppearance.SdmwApp.Text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/loading"
-            android:textColor="@color/yellow" />
+                android:id="@+id/txtLoading"
+                style="@style/TextAppearance.SdmwApp.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/loading"
+                android:textColor="@color/yellow" />
+
+        <ProgressBar
+                style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/progressBar"
+                android:layout_weight="1"
+                android:indeterminateTint="@color/yellow" />
 
     </LinearLayout>
 
