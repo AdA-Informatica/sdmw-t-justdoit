@@ -21,7 +21,7 @@ class EventDetailActivity : AppCompatActivity() {
         val navProfile: LinearLayout = findViewById(R.id.navProfile)
 
         btnShowInterest.setOnClickListener {
-            Toast.makeText(this, "Interesse opgeslagen", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.interest_saved_message), Toast.LENGTH_SHORT).show()
         }
 
         navInfo.setOnClickListener {
