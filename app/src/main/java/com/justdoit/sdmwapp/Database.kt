@@ -123,7 +123,7 @@ class Database() {
 // Events
     // event ophalen op id
     fun getEvent(id: Int): Event {
-        val query = "SELECT * FROM event WHERE id = ?"
+        val query = "SELECT * FROM events WHERE id = ?"
 
         connection.use { db ->
             db.prepareStatement(query).use { stmt ->
@@ -149,7 +149,7 @@ class Database() {
 
     // meerdere events ophalen met limiet
     fun getEvents(limit: Int): List<Event> {
-        val query = "SELECT * FROM event LIMIT ?"
+        val query = "SELECT * FROM events LIMIT ?"
 
         connection.use { db ->
             db.prepareStatement(query).use { stmt ->
