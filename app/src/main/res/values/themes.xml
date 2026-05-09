@@ -7,6 +7,7 @@
 
     <style name="Theme.SDMWApp" parent="Base.Theme.SDMWApp" />
 
+    <style name="TextAppearance.SdmwApp" parent="android:TextAppearance" />
 
     <style name="TextAppearance.SdmwApp.Title">
         <item name="android:textSize">30sp</item>
