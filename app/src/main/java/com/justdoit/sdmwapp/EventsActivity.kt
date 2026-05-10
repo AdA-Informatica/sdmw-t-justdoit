@@ -7,7 +7,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
+import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.models.Event
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class EventsActivity : AppCompatActivity() {
 
@@ -28,7 +32,7 @@ class EventsActivity : AppCompatActivity() {
         val navEvents: LinearLayout = findViewById(R.id.navEvents)
         val navProfile: LinearLayout = findViewById(R.id.navProfile)
 
-        loadEventsFromDatabase(eventItemOne, eventItemTwo, eventItemThree)
+        loadEvents(eventItemOne, eventItemTwo, eventItemThree)
 
         btnFilter.setOnClickListener {
             startActivity(Intent(this, FilterActivity::class.java))
@@ -59,47 +63,46 @@ class EventsActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadEventsFromDatabase(
+    private fun loadEvents(
         eventItemOne: TextView,
         eventItemTwo: TextView,
         eventItemThree: TextView
     ) {
-        Thread {
-            try {
-                val database = Database()
-                val loadedEvents = database.getEvents(3)
+        eventItemOne.text = "Events laden..."
+        eventItemTwo.text = ""
+        eventItemThree.text = ""
 
-                runOnUiThread {
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val loadedEvents = Database().getEvents(3)
+
+                withContext(Dispatchers.Main) {
                     events = loadedEvents
 
-                    if (events.isNotEmpty()) {
-                        eventItemOne.text = formatEventText(events[0])
-                    }
-
-                    if (events.size > 1) {
-                        eventItemTwo.text = formatEventText(events[1])
-                    }
-
-                    if (events.size > 2) {
-                        eventItemThree.text = formatEventText(events[2])
-                    }
+                    eventItemOne.text = if (events.size > 0) formatEventText(events[0]) else "Geen event gevonden"
+                    eventItemTwo.text = if (events.size > 1) formatEventText(events[1]) else ""
+                    eventItemThree.text = if (events.size > 2) formatEventText(events[2]) else ""
 
                     if (events.isEmpty()) {
-                        Toast.makeText(this, "Geen events gevonden", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@EventsActivity, "Geen events gevonden", Toast.LENGTH_SHORT).show()
                     }
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
+            } catch (t: Throwable) {
+                t.printStackTrace()
 
-                runOnUiThread {
+                withContext(Dispatchers.Main) {
+                    eventItemOne.text = "Database fout:"
+                    eventItemTwo.text = t.javaClass.simpleName
+                    eventItemThree.text = t.message ?: "Geen extra foutmelding"
+
                     Toast.makeText(
-                        this,
-                        "Events ophalen mislukt: ${e.message}",
+                        this@EventsActivity,
+                        "Events ophalen mislukt",
                         Toast.LENGTH_LONG
                     ).show()
                 }
             }
-        }.start()
+        }
     }
 
     private fun formatEventText(event: Event): String {

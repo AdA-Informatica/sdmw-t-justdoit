@@ -7,5 +7,6 @@ data class Event(
     val municipality: String, // gemeente
     val address: String,
     val programInfo: String,
-    val practicalInfo: String
+    val practicalInfo: String,
+    val description: String
 )
