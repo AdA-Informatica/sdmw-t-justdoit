@@ -16,7 +16,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/bn_bottom_nav_menu"
-            android:padding="24dp"
             android:backgroundTint="@color/beige"
             android:background="@color/beige">
 
