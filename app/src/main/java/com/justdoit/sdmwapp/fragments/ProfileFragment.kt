@@ -5,20 +5,19 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.justdoit.sdmwapp.Database
 import com.justdoit.sdmwapp.R
+import com.justdoit.sdmwapp.models.User
 
-private const val ARG_PROFILE_PARAM1 = "param1"
-private const val ARG_PROFILE_PARAM2 = "param2"
+private const val ARG_USER = "userid"
 
 class ProfileFragment : Fragment() {
-    private var param1: String? = null
-    private var param2: String? = null
+    private var userid: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getString(ARG_PROFILE_PARAM1)
-            param2 = it.getString(ARG_PROFILE_PARAM2)
+            userid = it.getInt(ARG_USER)
         }
     }
 
@@ -27,16 +26,19 @@ class ProfileFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_profile, container, false)
+        val view: View = inflater.inflate(R.layout.fragment_profile, container, false)
+
+        user = Database().getUser(userid)
+
+        return view
     }
 
     companion object {
         @JvmStatic
-        fun newInstance(param1: String, param2: String) =
+        fun newInstance(userid: Int) =
             ProfileFragment().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PROFILE_PARAM1, param1)
-                    putString(ARG_PROFILE_PARAM2, param2)
+                    putInt(ARG_USER, userid)
                 }
             }
     }
