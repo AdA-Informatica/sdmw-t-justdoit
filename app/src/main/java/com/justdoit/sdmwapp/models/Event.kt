@@ -1,5 +1,7 @@
 package com.justdoit.sdmwapp.models
 
+import java.io.Serializable
+
 data class Event(
     val id: Int,
     val name: String,
@@ -9,4 +11,4 @@ data class Event(
     val programInfo: String,
     val practicalInfo: String,
     val description: String
-)
+): Serializable
