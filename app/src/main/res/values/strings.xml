@@ -46,7 +46,7 @@
     <string name="filter_apply_button">Toepassen</string>
 
     <string name="event_detail_title">Event details</string>
-    <string name="event_detail_subtitle">%1$s - %2$s</string>
+    <string name="event_detail_subtitle">%1$s - %2$s - %3$s </string>
     <string name="event_program_title">Programma</string>
     <string name="event_program_text">%1$s</string>
     <string name="event_location_title">Locatie</string>

@@ -14,36 +14,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SDMWApp" >
         <activity
-            android:name=".AwdawdawdActivity"
-            android:exported="true" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".fragments.ContactActivity"
-            android:exported="false" />
-        <activity
-            android:name=".fragments.ProfileActivity"
-            android:exported="false" />
-        <activity
-            android:name=".fragments.EventDetailActivity"
-            android:exported="false" />
-        <activity
-            android:name=".fragments.FilterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".fragments.EventsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".fragments.RegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".fragments.LoginActivity"
-            android:exported="false" />
-        <activity
             android:name=".LoadingActivity"
             android:exported="true"
             android:label="@string/app_name" >
