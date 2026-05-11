@@ -9,78 +9,85 @@
     tools:context=".fragments.FilterActivity">
 
     <LinearLayout
-        android:id="@+id/filterContent"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@id/includeBottomNav"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.18">
+            android:id="@+id/filterContent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:id="@+id/txtFilterTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/filter_title"
-            android:textAppearance="@style/TextAppearance.SdmwApp.Title"
-            android:textColor="@color/black" />
+                android:id="@+id/txtFilterTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_title"
+                android:textAppearance="@style/TextAppearance.SdmwApp.Title"
+                android:textColor="@color/black" />
 
         <EditText
-            android:id="@+id/inputFilterGemeente"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="28dp"
-            android:background="@color/white"
-            android:hint="@string/filter_gemeente_hint"
-            android:inputType="text"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp" />
+                android:id="@+id/inputFilterGemeente"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="28dp"
+                android:background="@color/white"
+                android:hint="@string/filter_gemeente_hint"
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
 
         <EditText
-            android:id="@+id/inputFilterDatum"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/white"
-            android:hint="@string/filter_datum_hint"
-            android:inputType="date"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp" />
+                android:id="@+id/inputFilterDatum"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/white"
+                android:hint="@string/filter_datum_hint"
+                android:inputType="date"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
 
         <EditText
-            android:id="@+id/inputFilterType"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/white"
-            android:hint="@string/filter_type_hint"
-            android:inputType="text"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp" />
+                android:id="@+id/inputFilterType"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/white"
+                android:hint="@string/filter_type_hint"
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnApplyFilter"
-            android:layout_width="180dp"
-            android:layout_height="47dp"
-            android:layout_marginTop="28dp"
-            android:background="@drawable/btn_main_shape"
-            android:text="@string/filter_apply_button"
-            android:textColor="@color/white" />
+                android:id="@+id/btnApplyFilter"
+                android:layout_width="180dp"
+                android:layout_height="47dp"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/btn_main_shape"
+                android:text="@string/filter_apply_button"
+                android:textColor="@color/white" />
 
     </LinearLayout>
 
-    <include
-        android:id="@+id/includeBottomNav"
-        layout="@layout/bottom_nav"
-        android:layout_width="0dp"
-        android:layout_height="72dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:menu="@menu/bottom_nav_menu"
+            app:itemTextColor="@color/bottom_nav_item_color"
+            app:itemTextAppearanceInactive="@style/TextAppearance.SdmwApp.Text"
+            app:itemRippleColor="@color/white"
+            app:itemIconTint="@color/bottom_nav_item_color"
+            app:labelVisibilityMode="labeled"
+            app:itemPaddingBottom="12dp"
+            app:backgroundTint="@color/green"
+            app:itemActiveIndicatorStyle="@style/Widget.App.Indicator"
+            app:itemTextAppearanceActive="@style/TextAppearance.SdmwApp.Text"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
