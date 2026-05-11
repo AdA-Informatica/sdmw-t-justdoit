@@ -28,7 +28,7 @@ class ProfileFragment : Fragment() {
     ): View? {
         val view: View = inflater.inflate(R.layout.fragment_profile, container, false)
 
-        user = Database().getUser(userid)
+//        user = Database().getUser(userid)
 
         return view
     }

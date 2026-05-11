@@ -99,7 +99,12 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener {
             }
             R.id.bni_2_events -> {
                 fm.beginTransaction()
-                    .replace(R.id.fl_fragment_container, EventsFragment())
+                    .replace(R.id.fl_fragment_container, EventsFragment.newInstance(
+                        user?.id ?: 0,
+                        filter1 = "",
+                        filter2 = "",
+                        filter3 = ""
+                    ))
                     .commit()
                 return true
             }
