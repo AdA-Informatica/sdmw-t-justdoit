@@ -6,7 +6,8 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="@color/beige"
-        tools:context=".fragments.InfoFragment">
+        tools:context=".fragments.InfoFragment"
+        android:padding="24dp">
 
     <TextView
             android:id="@+id/tv_info_title"
