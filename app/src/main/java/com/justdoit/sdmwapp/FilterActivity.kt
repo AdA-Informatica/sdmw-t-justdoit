@@ -1,29 +1,40 @@
 package com.justdoit.sdmwapp
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.justdoit.sdmwapp.models.User
+import androidx.appcompat.widget.AppCompatButton
 
 class FilterActivity : AppCompatActivity() {
-    var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
         setContentView(R.layout.activity_filter)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        val btnApplyFilter: AppCompatButton = findViewById(R.id.btnApplyFilter)
+
+        val navInfo: LinearLayout = findViewById(R.id.navInfo)
+        val navEvents: LinearLayout = findViewById(R.id.navEvents)
+        val navProfile: LinearLayout = findViewById(R.id.navProfile)
+
+        btnApplyFilter.setOnClickListener {
+            startActivity(Intent(this, EventsActivity::class.java))
+            finish()
         }
 
-        // gebruiker ophalen
-        user = this.intent.getSerializableExtra("user") as User?
+        navInfo.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+        }
 
-        // bottom navigation logica
-        BottomNav(this, user)
+        navEvents.setOnClickListener {
+            startActivity(Intent(this, EventsActivity::class.java))
+            finish()
+        }
+
+        navProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
     }
 }
