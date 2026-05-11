@@ -37,9 +37,7 @@
 
     <string name="events_title">Events</string>
     <string name="filter_button">Filter</string>
-    <string name="event_item_one">Event 1 - 01-01-2023 - Location 1</string>
-    <string name="event_item_two">Event 2 - 02-01-2023 - Location 2</string>
-    <string name="event_item_three">Event 3 - 03-01-2023 - Location 3</string>
+    <string name="event_item">%1$s - %2$s - %3$s</string>
 
     <string name="filter_title">Filter</string>
     <string name="filter_gemeente_hint">Gemeente</string>
@@ -48,16 +46,16 @@
     <string name="filter_apply_button">Toepassen</string>
 
     <string name="event_detail_title">Event details</string>
-    <string name="event_detail_subtitle">SDMW Beleefdag - Breda</string>
+    <string name="event_detail_subtitle">%1$s - %2$s</string>
     <string name="event_program_title">Programma</string>
-    <string name="event_program_text">09:00 Ontvangst&#10;10:00 Introductie SDMW&#10;11:00 Sportactiviteit&#10;12:30 Pauze&#10;13:00 Groepsopdracht&#10;15:00 Afsluiting</string>
+    <string name="event_program_text">%1$s</string>
     <string name="event_location_title">Locatie</string>
-    <string name="event_location_text">Sportpark Breda, voorbeeldstraat 12</string>
+    <string name="event_location_text">%1$s</string>
     <string name="event_practical_info_title">Praktische info</string>
-    <string name="event_practical_info_text">Neem sportkleding, water en een geldig legitimatiebewijs mee.</string>
-    <string name="event_highlights_title">Highlights en updates</string>
-    <string name="event_highlights_text">Tijdens dit event leer je samenwerken, discipline opbouwen en kennismaken met SDMW.</string>
-    <string name="btn_show_interest">Interesse tonen</string>
+    <string name="event_practical_info_text">%1$s</string>
+    <string name="event_description_title">Beschrijving</string>
+    <string name="event_description_text">%1$s</string>
+    <string name="btn_event_sign_up">Aanmelden voor event</string>
 
     <string name="profile_title">Profiel</string>
     <string name="profile_name">Naam: Gebruiker</string>
@@ -96,11 +94,20 @@
     <string name="logout_button">Uitloggen</string>
     <string name="logout_success_message">Je bent uitgelogd</string>
 
-<!-- Bottom Nav -->
+    <!-- Bottom Nav -->
     <string name="bottom_nav_item_1">Info</string>
     <string name="bottom_nav_item_2">Events</string>
     <string name="bottom_nav_item_3">Profiel</string>
     <string name="bottom_nav_item_4">Groep</string>
     <string name="bottom_nav_item_5">Admin</string>
+
+    <!-- Info Fragment -->
+    <string name="what_is_sdmw">Wat is SDMW</string>
+    <string name="text_block_explaining_sdmw">Text block explaining SDMW.</string>
+    <string name="gastles">Gastles</string>
+    <string name="beleefdag">Beleefdag</string>
+    <string name="mdt_missie">MDT Missie</string>
+    <string name="sociale_missie">Sociale Missie</string>
+    <string name="meld_je_aan">Meld je aan</string>
 
 </resources>
