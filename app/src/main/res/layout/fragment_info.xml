@@ -1,14 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/beige"
         tools:context=".fragments.InfoFragment">
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="@string/hello_blank_fragment" />
+            android:id="@+id/tv_info_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/what_is_sdmw"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textAppearance="@style/TextAppearance.SdmwApp.Title" />
 
-</FrameLayout>
+    <TextView
+            android:id="@+id/tv_info_summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/text_block_explaining_sdmw"
+            android:textColor="@color/black"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@+id/tv_info_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"
+            android:textAppearance="@style/TextAppearance.SdmwApp.Text" />
+
+    <LinearLayout
+            android:id="@+id/infoListContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/tv_info_summary"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+                android:id="@+id/tv_info_item_1"
+                style="@style/TextAppearance.SdmwApp.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/gastles"
+                android:textColor="@color/black"
+                android:layout_marginBottom="8dp"
+                android:textAppearance="@style/TextAppearance.SdmwApp.Text" />
+
+        <TextView
+                android:id="@+id/tv_info_item_2"
+                style="@style/TextAppearance.SdmwApp.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/beleefdag"
+                android:textColor="@color/black"
+                android:layout_marginBottom="8dp"
+                android:textAppearance="@style/TextAppearance.SdmwApp.Text" />
+
+        <TextView
+                android:id="@+id/tv_info_item_3"
+                style="@style/TextAppearance.SdmwApp.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mdt_missie"
+                android:textColor="@color/black"
+                android:layout_marginBottom="8dp"
+                android:textAppearance="@style/TextAppearance.SdmwApp.Text" />
+
+        <TextView
+                android:id="@+id/tv_info_item_4"
+                style="@style/TextAppearance.SdmwApp.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sociale_missie"
+                android:textColor="@color/black"
+                android:textAppearance="@style/TextAppearance.SdmwApp.Text" />
+
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_info_join"
+            android:layout_width="204dp"
+            android:layout_height="53dp"
+            android:text="@string/meld_je_aan"
+            android:textColor="@color/white"
+            android:background="@drawable/btn_main_shape"
+            android:paddingHorizontal="48dp"
+            android:paddingVertical="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/infoListContainer"
+            android:layout_marginTop="16dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
