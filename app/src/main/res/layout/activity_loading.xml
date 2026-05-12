@@ -17,6 +17,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <ImageView
+                android:layout_width="128dp"
+                android:layout_height="128dp"
+                app:srcCompat="@drawable/logo"
+                android:id="@+id/imageView"
+                android:layout_weight="1"
+                android:layout_marginBottom="12dp"
+                android:contentDescription="@string/sdmw_logo" />
+
         <LinearLayout
                 android:id="@+id/appNameContainer"
                 android:layout_width="wrap_content"
@@ -54,9 +63,10 @@
                 style="?android:attr/progressBarStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:id="@+id/progressBar"
+                android:id="@+id/pb_loading_activity"
                 android:layout_weight="1"
-                android:indeterminateTint="@color/yellow" />
+                android:indeterminateTint="@color/yellow"
+                android:layout_marginTop="12dp" />
 
     </LinearLayout>
 
