@@ -49,33 +49,6 @@
                     android:textColor="@color/black" />
 
             <TextView
-                    android:id="@+id/txtProfileProgressTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/profile_progress_title"
-                    android:textAppearance="@style/TextAppearance.SdmwApp.Subtitle"
-                    android:textColor="@color/black" />
-
-            <ProgressBar
-                    android:id="@+id/profileProgressBar"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="18dp"
-                    android:layout_marginTop="8dp"
-                    android:max="100"
-                    android:progress="40" />
-
-            <TextView
-                    android:id="@+id/txtProfileProgressText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/profile_progress_text"
-                    android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                    android:textColor="@color/black" />
-
-            <TextView
                     android:id="@+id/txtBadgesTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -140,42 +113,18 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
                     android:text="@string/profile_my_events_title"
-                    android:textAlignment="center"
                     android:textAppearance="@style/TextAppearance.SdmwApp.Subtitle"
                     android:textColor="@color/black" />
 
-            <TextView
-                    android:id="@+id/txtProfileEventOne"
+            <ListView
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/white"
-                    android:gravity="center"
-                    android:text="@string/profile_event_one"
-                    android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                    android:textColor="@color/black" />
-
-            <TextView
-                    android:id="@+id/txtProfileEventTwo"
-                    android:layout_width="match_parent"
-                    android:layout_height="36dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@color/white"
-                    android:gravity="center"
-                    android:text="@string/profile_event_two"
-                    android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                    android:textColor="@color/black" />
-
-            <TextView
-                    android:id="@+id/txtProfileEventThree"
-                    android:layout_width="match_parent"
-                    android:layout_height="36dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@color/white"
-                    android:gravity="center"
-                    android:text="@string/profile_event_three"
-                    android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                    android:textColor="@color/black" />
+                    android:id="@+id/lv_user_events"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toBottomOf="@+id/eventsContent"
+                    android:layout_marginTop="8dp" />
 
             <TextView
                     android:id="@+id/txtProfileContactTitle"
@@ -183,7 +132,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="32dp"
                     android:text="@string/profile_contact_title"
-                    android:textAlignment="center"
                     android:textAppearance="@style/TextAppearance.SdmwApp.Subtitle"
                     android:textColor="@color/black" />
 
