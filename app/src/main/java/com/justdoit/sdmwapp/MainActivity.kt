@@ -12,11 +12,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.justdoit.sdmwapp.fragments.EventsFragment
 import com.justdoit.sdmwapp.fragments.InfoFragment
 import com.justdoit.sdmwapp.fragments.LoginFragment
+import com.justdoit.sdmwapp.fragments.RegisterFragment
 import com.justdoit.sdmwapp.fragments.ProfileFragment
 import com.justdoit.sdmwapp.models.User
 import androidx.core.content.edit
 
-class MainActivity : AppCompatActivity(), LoginFragment.LoginListener {
+class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterFragment.LoginListener {
     var user: User? = null
     lateinit var bottomNav: BottomNavigationView
     val fm: FragmentManager = supportFragmentManager
@@ -111,7 +112,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener {
             R.id.bni_3_profile -> {
                 user?.let { user ->
                     fm.beginTransaction()
-                        .replace(R.id.fl_fragment_container, ProfileFragment.newInstance(user.id))
+                        .replace(R.id.fl_fragment_container, ProfileFragment.newInstance(user))
                         .commit()
                 }
                 return true
