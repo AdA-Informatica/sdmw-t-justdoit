@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ListView
+import android.widget.ProgressBar
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
@@ -59,7 +60,9 @@ class EventsFragment : Fragment() {
                 val events: List<Event> = Database().getEvents(6, filter1, filter2, filter3)
                 // zet ze in de Listview met een custom adapter in de main thread
                 withContext(Dispatchers.Main) {
-                    val listView = view.findViewById<ListView>(R.id.eventListView)
+                    view.findViewById<ProgressBar>(R.id.pb_loading_events).visibility = View.GONE
+
+                    val listView = view.findViewById<ListView>(R.id.lv_user_events)
                     listView.adapter = EventAdapter(requireContext(), events)
 
                     listView.setOnItemClickListener { _, _, position, _ ->
