@@ -103,12 +103,23 @@
 
     <!-- Info Fragment -->
     <string name="what_is_sdmw">Wat is SDMW</string>
-    <string name="text_block_explaining_sdmw">Text block explaining SDMW.</string>
+    <string name="text_block_explaining_sdmw">
+        Mentale weerbaarheid, sportieve vitaliteit,
+        maatschappelijke betrokkenheid én erkenning en
+        waardering voor militairen en veteranen. Dat alles
+        moet toenemen bij jongeren die deelnemen aan
+        ‘Sport en Defensie maken weerbaar’. Een beweging
+        van het Ministerie van Defensie, NOC*NSF, het
+        Nederlands Veteranen Instituut, Ministerie van
+        Volksgezondheid Welzijn en Sport en NV
+        Verbindion Nieuwegein.
+    </string>
     <string name="gastles">Gastles</string>
     <string name="beleefdag">Beleefdag</string>
     <string name="mdt_missie">MDT Missie</string>
     <string name="sociale_missie">Sociale Missie</string>
     <string name="meld_je_aan">Meld je aan</string>
     <string name="sdmw_logo">sdmw_logo</string>
+    <string name="video_thumbnail">Video thumbnail</string>
 
 </resources>
