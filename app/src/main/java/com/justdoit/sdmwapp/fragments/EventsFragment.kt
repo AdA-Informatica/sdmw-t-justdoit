@@ -57,7 +57,7 @@ class EventsFragment : Fragment() {
             try {
                 // haal een aantal(in dit geval 6) events op uit de database
                 // en filter ze op basis van de filters die zijn meegegeven aan deze fragment
-                val events: List<Event> = Database().getEvents(6, filter1, filter2, filter3)
+                val events: List<Event> = Database().getEvents(10, filter1, filter2, filter3)
                 // zet ze in de Listview met een custom adapter in de main thread
                 withContext(Dispatchers.Main) {
                     view.findViewById<ProgressBar>(R.id.pb_loading_events).visibility = View.GONE

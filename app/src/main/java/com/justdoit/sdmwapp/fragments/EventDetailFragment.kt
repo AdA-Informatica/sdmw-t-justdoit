@@ -1,10 +1,13 @@
 package com.justdoit.sdmwapp.fragments
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
 import com.justdoit.sdmwapp.R
@@ -27,6 +30,7 @@ class EventDetailFragment : Fragment() {
         }
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -53,7 +57,18 @@ class EventDetailFragment : Fragment() {
                 .text = event.description
         }
 
-
+        view.findViewById<AppCompatButton>(R.id.btnShowInterest).setOnClickListener {
+            it.isEnabled = false
+            it.background = resources.getDrawable(R.drawable.btn_disabled_shape, null)
+            Toast.makeText(requireContext(),"Aangemeld", Toast.LENGTH_SHORT).show()
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    Database().registerForEvent(userId!!, event!!.id)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
         return view
     }
 
