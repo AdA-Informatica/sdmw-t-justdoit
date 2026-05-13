@@ -71,6 +71,51 @@ class Database {
         }
     }
 
+    fun getUserEvents(userId: Int): List<Event> {
+        val query = "SELECT * FROM Events WHERE id IN " +
+                "(SELECT eid FROM Users_Events WHERE uid = ?) " +
+                "ORDER BY date DESC LIMIT 6; "
+
+        println(query)
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+
+                stmt.executeQuery().use { rs ->
+                    val events = mutableListOf<Event>()
+                    while (rs.next()) {
+                        events.add(
+                            Event(
+                                id = rs.getInt("ID"),
+                                name = rs.getString("name"),
+                                date = rs.getString("date"),
+                                municipality = rs.getString("municipality"),
+                                address = rs.getString("address"),
+                                programInfo = rs.getString("pro_info"),
+                                practicalInfo = rs.getString("pra_info"),
+                                description = rs.getString("description")
+                            )
+                        )
+                    }
+
+                    events
+                }
+            }
+        }
+}
+
+    fun registerForEvent(userId: Int, eventId: Int) {
+        val query = "INSERT INTO Users_Events (uid, eid) VALUES (?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.setInt(2, eventId)
+                stmt.executeUpdate()
+            }
+        }
+    }
 // users
     fun loginUser(login: String, password: String): User {
         val query = "SELECT * FROM Users WHERE login = ? AND password = ?"
@@ -98,9 +143,9 @@ class Database {
         }
     }
 
-    fun newUser(user: User): User {
+    fun newUser(login: String, password: String, permissions: String? = null, groupId: Int? = null): User {
         try {
-            loginUser(user.login, user.password)
+            loginUser(login, password)
             throw Exception("User bestaat al")
         } catch (e: Exception) {
             if (e.message != "User niet gevonden") {
@@ -112,11 +157,11 @@ class Database {
 
         getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
-                stmt.setString(1, user.login)
-                stmt.setString(2, user.password)
-                stmt.setString(3, user.permissions)
-                if (user.groupId != null) {
-                    stmt.setInt(4, user.groupId)
+                stmt.setString(1, login)
+                stmt.setString(2, password)
+                stmt.setString(3, permissions)
+                if (groupId != null) {
+                    stmt.setInt(4, groupId)
                 } else {
                     stmt.setNull(4, java.sql.Types.INTEGER)
                 }
@@ -124,6 +169,32 @@ class Database {
                 stmt.executeUpdate()
             }
         }
-        return loginUser(user.login, user.password)
+        return loginUser(login, password)
+    }
+
+    fun saveContactInfo(userId: Int, name: String, email: String) {
+        val controlQuery = "SELECT COUNT(uid) FROM Contact WHERE uid = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(controlQuery).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.executeQuery().use { rs ->
+                    if (rs.next()) {
+                        if (rs.getInt(1) > 3) { throw Exception("Te vaak contactgegevens ingevuld") }
+                    }
+                }
+            }
+        }
+
+        val insertQuery = "INSERT INTO Contact (uid, name, email) VALUES (?, ?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(insertQuery).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.setString(2, name)
+                stmt.setString(3, email)
+                stmt.executeUpdate()
+            }
+        }
     }
 }
