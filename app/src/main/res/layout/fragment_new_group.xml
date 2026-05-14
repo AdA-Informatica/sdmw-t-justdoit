@@ -1,14 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragments.NewGroupFragment">
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#E8EEDC"
+    android:padding="32dp">
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:id="@+id/tvNewGroupTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nieuwe groep"
+        android:textColor="#000000"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="30dp" />
 
-</FrameLayout>
+    <Button
+        android:id="@+id/btnImportFile"
+        android:layout_width="220dp"
+        android:layout_height="55dp"
+        android:text="Importeer bestand"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#55712B"
+        android:layout_marginBottom="30dp" />
+
+    <TextView
+        android:id="@+id/tvGroupCodeLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Groepscode"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvGroupCode"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="ABC123"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/tvUniqueCodeLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Unieke code"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvUniqueCode"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="ABC123"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="30dp" />
+
+    <Button
+        android:id="@+id/btnSaveGroup"
+        android:layout_width="220dp"
+        android:layout_height="55dp"
+        android:text="Opslaan"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#55712B" />
+
+</LinearLayout>
