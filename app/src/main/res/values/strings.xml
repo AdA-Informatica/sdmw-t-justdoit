@@ -124,5 +124,9 @@
     <string name="video_thumbnail">Video thumbnail</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="naam_persoon_3">Naam persoon 3</string>
+    <string name="naam_persoon_2">Naam persoon 2</string>
+    <string name="naam_persoon_1">Naam persoon 1</string>
+    <string name="mijn_groep">Mijn Groep</string>
 
 </resources>

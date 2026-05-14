@@ -98,11 +98,12 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
     // configureer de navigatie menu op basis van de bevoegdheid van de gebruiker
     fun configureBottomNav() {
-        // standaard instellingen
+        // Events alleen aan als gebruiker ingelogd is
         bottomNav.menu.findItem(R.id.bni_2_events).isEnabled = user != null
-        bottomNav.menu.findItem(R.id.bni_3_profile).isEnabled = user != null
 
-        bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = user != null
+        // Eerst alles verbergen wat afhankelijk is van type gebruiker
+        bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = false
+        bottomNav.menu.findItem(R.id.bni_3_profile).isEnabled = false
 
         bottomNav.menu.findItem(R.id.bni_4_group).isVisible = false
         bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = false
@@ -110,13 +111,19 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
         bottomNav.menu.findItem(R.id.bni_5_admin).isVisible = false
         bottomNav.menu.findItem(R.id.bni_5_admin).isEnabled = false
 
+        // Daarna juiste knop tonen
         if (user?.permissions == "admin") {
-            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = false
+            // Admin ziet: Info | Events | Admin
             bottomNav.menu.findItem(R.id.bni_5_admin).isVisible = true
             bottomNav.menu.findItem(R.id.bni_5_admin).isEnabled = true
         } else if (user?.groupId != null) {
+            // Groep/begeleider ziet: Info | Events | Groep
             bottomNav.menu.findItem(R.id.bni_4_group).isVisible = true
             bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = true
+        } else if (user != null) {
+            // Normale gebruiker ziet: Info | Events | Profiel
+            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_3_profile).isEnabled = true
         }
     }
 
