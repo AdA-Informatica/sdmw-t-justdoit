@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.fragment.app.Fragment
+import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
 
 class AdminFragment : Fragment() {
@@ -25,6 +26,7 @@ class AdminFragment : Fragment() {
         val btnAlleEvents = view.findViewById<Button>(R.id.btnAlleEvents)
         val btnNieuweGroep = view.findViewById<Button>(R.id.btnNieuweGroep)
         val btnAlleGroepen = view.findViewById<Button>(R.id.btnAlleGroepen)
+        val btnLogoutAdmin = view.findViewById<Button>(R.id.btnLogoutAdmin)
 
         btnNieuweEvent.setOnClickListener {
             parentFragmentManager.beginTransaction()
@@ -60,6 +62,10 @@ class AdminFragment : Fragment() {
                 .replace(R.id.fl_fragment_container, GroupsFragment())
                 .addToBackStack(null)
                 .commit()
+        }
+
+        btnLogoutAdmin.setOnClickListener {
+            (activity as? MainActivity)?.logout()
         }
     }
 }

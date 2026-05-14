@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#E8EEDC"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/tvGroupTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mijn Groep"
+        android:textColor="#000000"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="30dp" />
+
+    <TextView
+        android:id="@+id/tvPersonOne"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Naam persoon 1"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tvPersonTwo"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Naam persoon 2"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tvPersonThree"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Naam persoon 3"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
+
+</LinearLayout>
