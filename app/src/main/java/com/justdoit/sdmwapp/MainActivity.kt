@@ -14,8 +14,10 @@ import com.justdoit.sdmwapp.fragments.InfoFragment
 import com.justdoit.sdmwapp.fragments.LoginFragment
 import com.justdoit.sdmwapp.fragments.RegisterFragment
 import com.justdoit.sdmwapp.fragments.ProfileFragment
+import com.justdoit.sdmwapp.fragments.AdminFragment
 import com.justdoit.sdmwapp.models.User
 import androidx.core.content.edit
+
 
 class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterFragment.LoginListener {
     var user: User? = null
@@ -117,18 +119,12 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
                 }
                 return true
             }
-//            R.id.bni_4_group -> {
-//                fm.beginTransaction()
-//                    .replace(R.id.fl_fragment_container, GroupFragment())
-//                    .commit()
-//                return true
-//            }
-//            R.id.bni_5_admin -> {
-//                fm.beginTransaction()
-//                    .replace(R.id.fl_fragment_container, AdminFragment())
-//                    .commit()
-//                return true
-//            }
+            R.id.bni_5_admin -> {
+                fm.beginTransaction()
+                    .replace(R.id.fl_fragment_container, AdminFragment())
+                    .commit()
+                return true
+            }
         }
         return false
     }
