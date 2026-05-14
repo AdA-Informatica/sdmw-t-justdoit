@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.justdoit.sdmwapp.R
 
@@ -28,19 +27,39 @@ class AdminFragment : Fragment() {
         val btnAlleGroepen = view.findViewById<Button>(R.id.btnAlleGroepen)
 
         btnNieuweEvent.setOnClickListener {
-            Toast.makeText(requireContext(), "Nieuwe event pagina", Toast.LENGTH_SHORT).show()
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fl_fragment_container, NewEventFragment())
+                .addToBackStack(null)
+                .commit()
         }
 
         btnAlleEvents.setOnClickListener {
-            Toast.makeText(requireContext(), "Alle events pagina", Toast.LENGTH_SHORT).show()
+            parentFragmentManager.beginTransaction()
+                .replace(
+                    R.id.fl_fragment_container,
+                    EventsFragment.newInstance(
+                        userId = 0,
+                        filter1 = "",
+                        filter2 = "",
+                        filter3 = ""
+                    )
+                )
+                .addToBackStack(null)
+                .commit()
         }
 
         btnNieuweGroep.setOnClickListener {
-            Toast.makeText(requireContext(), "Nieuwe groep pagina", Toast.LENGTH_SHORT).show()
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fl_fragment_container, NewGroupFragment())
+                .addToBackStack(null)
+                .commit()
         }
 
         btnAlleGroepen.setOnClickListener {
-            Toast.makeText(requireContext(), "Alle groepen pagina", Toast.LENGTH_SHORT).show()
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fl_fragment_container, GroupsFragment())
+                .addToBackStack(null)
+                .commit()
         }
     }
 }
