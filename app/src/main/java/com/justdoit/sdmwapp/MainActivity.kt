@@ -2,47 +2,134 @@ package com.justdoit.sdmwapp
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.LinearLayout
-import android.widget.Toast
+import android.view.MenuItem
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.AppCompatButton
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.FragmentManager
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.justdoit.sdmwapp.fragments.EventsFragment
+import com.justdoit.sdmwapp.fragments.InfoFragment
+import com.justdoit.sdmwapp.fragments.LoginFragment
+import com.justdoit.sdmwapp.fragments.RegisterFragment
+import com.justdoit.sdmwapp.fragments.ProfileFragment
+import com.justdoit.sdmwapp.models.User
+import androidx.core.content.edit
 
-class MainActivity : AppCompatActivity() {
-
-    private fun isLoggedIn(): Boolean {
-        val preferences = getSharedPreferences("user_session", MODE_PRIVATE)
-        return preferences.getBoolean("is_logged_in", false)
-    }
+class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterFragment.LoginListener {
+    var user: User? = null
+    lateinit var bottomNav: BottomNavigationView
+    val fm: FragmentManager = supportFragmentManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-
-        val btnWhatIsSdmw: AppCompatButton = findViewById(R.id.btnWhatIsSdmw)
-        val btnEvents: AppCompatButton = findViewById(R.id.btnEvents)
-        val btnProfile: AppCompatButton = findViewById(R.id.btnProfile)
-
-        btnWhatIsSdmw.setOnClickListener {
-            Toast.makeText(this, getString(R.string.already_on_info_page), Toast.LENGTH_SHORT).show()
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
 
-        btnEvents.setOnClickListener {
-            if (isLoggedIn()) {
-                startActivity(Intent(this, EventsActivity::class.java))
-            } else {
-                startActivity(Intent(this, LoginActivity::class.java))
+        // Try to get user from intent if passed from LoadingActivity
+        user = intent.getSerializableExtra("user") as? User
+
+        // laad de navigatie menu logica
+        bottomNav = findViewById(R.id.bn_bottom_nav_menu)
+
+        // configureer de navigatie menu op basis van de bevoegdheid van de gebruiker
+        configureBottomNav()
+
+        // navageer naar de juiste pagina gebaseerd op welke menu item is geselecteerd
+        bottomNav.setOnItemSelectedListener { navigate(it) }
+
+
+
+        // laad de juiste fragment op basis van of de gebruiker is ingelogd of niet
+        if (user != null) {
+            bottomNav.selectedItemId = R.id.bni_2_events
+        } else {
+            fm.beginTransaction()
+                .replace(R.id.fl_fragment_container, InfoFragment())
+                .commit()
+        }
+    }
+
+    override fun onLoginSuccess(user: User) {
+        // zet de user uit de login fragment in de main activity zodat deze overal beschikbaar is
+        this.user = user
+
+        // sla de login gegevens op in de shared preferences
+        val prefs = getSharedPreferences("user_session", MODE_PRIVATE)
+        prefs.edit {
+            putString("user_login", user.login)
+            putString("user_password", user.password)
+        }
+
+        // configureer de navigatie menu op basis van de bevoegdheid van de gebruiker
+        // en stuur de gebruiker naar de events pagina
+        runOnUiThread {
+            configureBottomNav()
+            bottomNav.selectedItemId = R.id.bni_2_events
+        }
+    }
+
+
+    // configureer de navigatie menu op basis van de bevoegdheid van de gebruiker
+    fun configureBottomNav() {
+        bottomNav.menu.findItem(R.id.bni_2_events).isEnabled = user != null
+        bottomNav.menu.findItem(R.id.bni_3_profile).isEnabled = user != null
+        if (user?.permissions == "admin") {
+            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = false
+            bottomNav.menu.findItem(R.id.bni_5_admin).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_5_admin).isEnabled = true
+        } else if (user?.groupId != null) {
+            bottomNav.menu.findItem(R.id.bni_4_group).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = true
+        }
+    }
+
+    fun navigate(menuItem: MenuItem): Boolean {
+        when (menuItem.itemId) {
+            R.id.bni_1_info -> {
+                fm.beginTransaction()
+                    .replace(R.id.fl_fragment_container, InfoFragment())
+                    .commit()
+                return true
             }
-        }
-
-        btnProfile.setOnClickListener {
-            if (isLoggedIn()) {
-                startActivity(Intent(this, ProfileActivity::class.java))
-            } else {
-                startActivity(Intent(this, LoginActivity::class.java))
+            R.id.bni_2_events -> {
+                fm.beginTransaction()
+                    .replace(R.id.fl_fragment_container, EventsFragment.newInstance(
+                        user?.id ?: 0,
+                        filter1 = "",
+                        filter2 = "",
+                        filter3 = ""
+                    ))
+                    .commit()
+                return true
             }
+            R.id.bni_3_profile -> {
+                user?.let { user ->
+                    fm.beginTransaction()
+                        .replace(R.id.fl_fragment_container, ProfileFragment.newInstance(user))
+                        .commit()
+                }
+                return true
+            }
+//            R.id.bni_4_group -> {
+//                fm.beginTransaction()
+//                    .replace(R.id.fl_fragment_container, GroupFragment())
+//                    .commit()
+//                return true
+//            }
+//            R.id.bni_5_admin -> {
+//                fm.beginTransaction()
+//                    .replace(R.id.fl_fragment_container, AdminFragment())
+//                    .commit()
+//                return true
+//            }
         }
-
-        BottomNav(this)
+        return false
     }
 }

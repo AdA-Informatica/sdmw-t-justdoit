@@ -5,103 +5,24 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/green"
-        tools:context=".MainActivity">
+        tools:context=".MainActivity"
+        android:backgroundTint="@color/beige">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/content"
+    <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:background="@color/green"
-            android:padding="24dp"
+            android:id="@+id/fl_fragment_container"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/bottomNav">
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/bn_bottom_nav_menu"
+            android:backgroundTint="@color/beige"
+            android:background="@color/beige">
 
-        <TextView
-                android:id="@+id/txtHomeTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/home_title"
-                android:textAppearance="@style/TextAppearance.SdmwApp.Title"
-                android:textColor="@color/yellow"
-                app:layout_constraintBottom_toTopOf="@id/txtHomeSubtitle"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="packed" />
-
-        <TextView
-                android:id="@+id/txtHomeSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="@string/home_subtitle"
-                android:textAppearance="@style/TextAppearance.SdmwApp.Subtitle"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toTopOf="@id/txtHomeText"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtHomeTitle" />
-
-        <TextView
-                android:id="@+id/txtHomeText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="@string/home_intro"
-                android:textAlignment="center"
-                android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toTopOf="@id/btnWhatIsSdmw"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtHomeSubtitle" />
-
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnWhatIsSdmw"
-                android:layout_width="161dp"
-                android:layout_height="47dp"
-                android:layout_marginTop="36dp"
-                android:background="@drawable/btn_main_shape"
-                android:text="@string/btn_what_is_sdmw"
-                android:textAppearance="@style/TextAppearance.AppCompat.Body1"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toTopOf="@id/btnEvents"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtHomeText" />
-
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnEvents"
-                android:layout_width="161dp"
-                android:layout_height="47dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/btn_secondary_shape"
-                android:text="@string/btn_events"
-                android:textAppearance="@style/TextAppearance.AppCompat.Body1"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toTopOf="@id/btnProfile"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnWhatIsSdmw" />
-
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnProfile"
-                android:layout_width="161dp"
-                android:layout_height="47dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/btn_secondary_shape"
-                android:text="@string/btn_profile"
-                android:textAppearance="@style/TextAppearance.AppCompat.Body1"
-                android:textColor="@color/white"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnEvents" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNav"
+            android:id="@+id/bn_bottom_nav_menu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"

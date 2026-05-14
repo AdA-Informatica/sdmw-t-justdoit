@@ -1,13 +1,15 @@
 package com.justdoit.sdmwapp
 
 import com.justdoit.sdmwapp.models.Event
+import com.justdoit.sdmwapp.models.User
 import java.sql.Connection
 import java.sql.DriverManager
 
 class Database {
-    private val url = DatabaseConfig.URL
-    private val username = DatabaseConfig.USERNAME
-    private val password = DatabaseConfig.PASSWORD
+    val url = "jdbc:mysql://db.adainforma.tk:3306/sdmw_justdoit_bp3"
+    val username = "sdmw_justdoit_bp3"
+    val password = "Axo5p7$9"
+
 
     init {
         Class.forName("com.mysql.jdbc.Driver")
@@ -17,15 +19,37 @@ class Database {
         return DriverManager.getConnection(url, username, password)
     }
 
-    fun getEvents(limit: Int): List<Event> {
+// events
+    fun getEvents(limit: Int, filter1: String?, filter2: String?, filter3: String?): List<Event> {
+        // limiet van het aantal evenementen dat wordt opgehaald, minimaal 1
         val safeLimit = limit.coerceAtLeast(1)
-        val query = "SELECT * FROM Events LIMIT $safeLimit"
+
+        // lege lijst met filters
+        val listOfFilters = mutableListOf<String>()
+
+        // filters toevoegen aan de lijst als ze niet null of leeg zijn
+        if (!filter1.isNullOrEmpty()) { listOfFilters.add("municipality=?") }
+        if (!filter2.isNullOrEmpty()) { listOfFilters.add("date=?") }
+        if (!filter3.isNullOrEmpty()) { listOfFilters.add("name LIKE ?") }
+
+
+        val filters = if (!listOfFilters.isEmpty()) {
+            " WHERE " + listOfFilters.joinToString(" AND ")
+        } else { "" }
+
+        val query = "SELECT * FROM Events$filters ORDER BY ID DESC LIMIT $safeLimit"
+
+        println(query)
 
         return getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
+                var paramIndex = 1
+                if (!filter1.isNullOrEmpty()) { stmt.setString(paramIndex++, filter1) }
+                if (!filter2.isNullOrEmpty()) { stmt.setString(paramIndex++, filter2) }
+                if (!filter3.isNullOrEmpty()) { stmt.setString(paramIndex++, "%$filter3%") }
+
                 stmt.executeQuery().use { rs ->
                     val events = mutableListOf<Event>()
-
                     while (rs.next()) {
                         events.add(
                             Event(
@@ -47,29 +71,129 @@ class Database {
         }
     }
 
-    fun getEvent(id: Int): Event {
-        val query = "SELECT * FROM Events WHERE ID = ?"
+    fun getUserEvents(userId: Int): List<Event> {
+        val query = "SELECT * FROM Events WHERE id IN " +
+                "(SELECT eid FROM Users_Events WHERE uid = ?) " +
+                "ORDER BY date DESC LIMIT 6; "
+
+        println(query)
 
         return getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
-                stmt.setInt(1, id)
+                stmt.setInt(1, userId)
+
+                stmt.executeQuery().use { rs ->
+                    val events = mutableListOf<Event>()
+                    while (rs.next()) {
+                        events.add(
+                            Event(
+                                id = rs.getInt("ID"),
+                                name = rs.getString("name"),
+                                date = rs.getString("date"),
+                                municipality = rs.getString("municipality"),
+                                address = rs.getString("address"),
+                                programInfo = rs.getString("pro_info"),
+                                practicalInfo = rs.getString("pra_info"),
+                                description = rs.getString("description")
+                            )
+                        )
+                    }
+
+                    events
+                }
+            }
+        }
+}
+
+    fun registerForEvent(userId: Int, eventId: Int) {
+        val query = "INSERT INTO Users_Events (uid, eid) VALUES (?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.setInt(2, eventId)
+                stmt.executeUpdate()
+            }
+        }
+    }
+// users
+    fun loginUser(login: String, password: String): User {
+        val query = "SELECT * FROM Users WHERE login = ? AND password = ?"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setString(1, login)
+                stmt.setString(2, password)
 
                 stmt.executeQuery().use { rs ->
                     if (rs.next()) {
-                        Event(
-                            id = rs.getInt("ID"),
-                            name = rs.getString("name"),
-                            date = rs.getString("date"),
-                            municipality = rs.getString("municipality"),
-                            address = rs.getString("address"),
-                            programInfo = rs.getString("pro_info"),
-                            practicalInfo = rs.getString("pra_info"),
-                            description = rs.getString("description")
+                        val rawGroupId = rs.getInt("group_id")
+                        User(
+                            id = rs.getInt("id"),
+                            login = rs.getString("login"),
+                            password = rs.getString("password"),
+                            permissions = rs.getString("permissions"),
+                            groupId = if (rs.wasNull()) null else rawGroupId
                         )
                     } else {
-                        throw Exception("Event niet gevonden")
+                        throw Exception("User niet gevonden")
                     }
                 }
+            }
+        }
+    }
+
+    fun newUser(login: String, password: String, permissions: String? = null, groupId: Int? = null): User {
+        try {
+            loginUser(login, password)
+            throw Exception("User bestaat al")
+        } catch (e: Exception) {
+            if (e.message != "User niet gevonden") {
+                throw e
+            }
+        }
+
+        val query = "INSERT INTO Users (login, password, permissions, group_id) VALUES (?, ?, ?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setString(1, login)
+                stmt.setString(2, password)
+                stmt.setString(3, permissions)
+                if (groupId != null) {
+                    stmt.setInt(4, groupId)
+                } else {
+                    stmt.setNull(4, java.sql.Types.INTEGER)
+                }
+
+                stmt.executeUpdate()
+            }
+        }
+        return loginUser(login, password)
+    }
+
+    fun saveContactInfo(userId: Int, name: String, email: String) {
+        val controlQuery = "SELECT COUNT(uid) FROM Contact WHERE uid = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(controlQuery).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.executeQuery().use { rs ->
+                    if (rs.next()) {
+                        if (rs.getInt(1) > 3) { throw Exception("Te vaak contactgegevens ingevuld") }
+                    }
+                }
+            }
+        }
+
+        val insertQuery = "INSERT INTO Contact (uid, name, email) VALUES (?, ?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(insertQuery).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.setString(2, name)
+                stmt.setString(3, email)
+                stmt.executeUpdate()
             }
         }
     }
