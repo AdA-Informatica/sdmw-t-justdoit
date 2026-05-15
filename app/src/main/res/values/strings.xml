@@ -93,6 +93,7 @@
 
     <string name="logout_button">Uitloggen</string>
     <string name="logout_success_message">Je bent uitgelogd</string>
+    <string name="already_logged_in">Al ingelogd</string>
 
     <!-- Bottom Nav -->
     <string name="bottom_nav_item_1">Info</string>
@@ -121,5 +122,11 @@
     <string name="meld_je_aan">Meld je aan</string>
     <string name="sdmw_logo">sdmw_logo</string>
     <string name="video_thumbnail">Video thumbnail</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="naam_persoon_3">Naam persoon 3</string>
+    <string name="naam_persoon_2">Naam persoon 2</string>
+    <string name="naam_persoon_1">Naam persoon 1</string>
+    <string name="mijn_groep">Mijn Groep</string>
 
 </resources>

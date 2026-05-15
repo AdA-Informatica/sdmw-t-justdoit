@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@color/beige"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/tvGroupTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/mijn_groep"
+        android:textColor="@color/black"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="30dp" />
+
+    <TextView
+        android:id="@+id/tvPersonOne"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="@string/naam_persoon_1"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:background="@color/white"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tvPersonTwo"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="@string/naam_persoon_2"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:background="@color/white"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tvPersonThree"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="@string/naam_persoon_3"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:gravity="center_vertical"
+        android:background="@color/white"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="50dp" />
+
+    <Button
+        android:id="@+id/btnLogoutGroup"
+        android:layout_width="220dp"
+        android:layout_height="55dp"
+        android:text="@string/logout_button"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/yellow" />
+
+</LinearLayout>

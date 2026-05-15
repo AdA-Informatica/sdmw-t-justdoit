@@ -117,31 +117,33 @@ class Database {
         }
     }
 // users
-    fun loginUser(login: String, password: String): User {
-        val query = "SELECT * FROM Users WHERE login = ? AND password = ?"
+fun loginUser(login: String, password: String): User {
+    val query = "SELECT * FROM Users WHERE login = ? AND password = ?"
 
-        return getConnection().use { db ->
-            db.prepareStatement(query).use { stmt ->
-                stmt.setString(1, login)
-                stmt.setString(2, password)
+    return getConnection().use { db ->
+        db.prepareStatement(query).use { stmt ->
+            stmt.setString(1, login)
+            stmt.setString(2, password)
 
-                stmt.executeQuery().use { rs ->
-                    if (rs.next()) {
-                        val rawGroupId = rs.getInt("group_id")
-                        User(
-                            id = rs.getInt("id"),
-                            login = rs.getString("login"),
-                            password = rs.getString("password"),
-                            permissions = rs.getString("permissions"),
-                            groupId = if (rs.wasNull()) null else rawGroupId
-                        )
-                    } else {
-                        throw Exception("User niet gevonden")
-                    }
+            stmt.executeQuery().use { rs ->
+                if (rs.next()) {
+                    val rawGroupId = rs.getInt("group_id")
+                    val groupId = if (rs.wasNull()) null else rawGroupId
+
+                    User(
+                        id = rs.getInt("id"),
+                        login = rs.getString("login"),
+                        password = rs.getString("password"),
+                        permissions = rs.getString("permissions"),
+                        groupId = groupId
+                    )
+                } else {
+                    throw Exception("User niet gevonden")
                 }
             }
         }
     }
+}
 
     fun newUser(login: String, password: String, permissions: String? = null, groupId: Int? = null): User {
         try {

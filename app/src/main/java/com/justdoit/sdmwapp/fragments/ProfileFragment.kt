@@ -1,18 +1,16 @@
 package com.justdoit.sdmwapp.fragments
 
-import android.content.Context.MODE_PRIVATE
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ListView
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
-import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
+import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.adapters.EventAdapter
 import com.justdoit.sdmwapp.models.Event
@@ -42,15 +40,11 @@ class ProfileFragment : Fragment() {
 
         view.findViewById<TextView>(R.id.txtProfileName).text = user!!.login
 
-
-
-        // haal op en geef een lijst van events weer
+        // Haal op en geef een lijst van events weer
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                // haal een aantal(in dit geval 6) events op uit de database
-                // en filter ze op basis van de filters die zijn meegegeven aan deze fragment
                 val events: List<Event> = Database().getUserEvents(user!!.id)
-                // zet ze in de Listview met een custom adapter in de main thread
+
                 withContext(Dispatchers.Main) {
                     val listView = view.findViewById<ListView>(R.id.lv_user_events)
                     listView.adapter = EventAdapter(requireContext(), events)
@@ -77,11 +71,7 @@ class ProfileFragment : Fragment() {
         }
 
         view.findViewById<AppCompatButton>(R.id.btnLogout).setOnClickListener {
-            val prefs = view.context.getSharedPreferences("user_session", MODE_PRIVATE)
-            prefs.edit { clear() }
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fl_fragment_container, LoginFragment())
-                .commit()
+            (activity as? MainActivity)?.logout()
         }
 
         return view
