@@ -15,6 +15,8 @@ import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.models.Event
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.lang.String.format
+import kotlin.text.format
 
 private const val ARG_USER_ID = "userId"
 private const val ARG_EVENT = "event"
@@ -46,7 +48,7 @@ class EventDetailFragment : Fragment() {
                 .text = getString(R.string.event_detail_subtitle,
                     event.name,
                     event.municipality,
-                    event.date
+                    event.date.split("-").let { format("%s-%s-%s", it[2], it[1], it[0]) }
                 )
             view.findViewById<android.widget.TextView>(R.id.txtEventProgramText)
                 .text = event.programInfo

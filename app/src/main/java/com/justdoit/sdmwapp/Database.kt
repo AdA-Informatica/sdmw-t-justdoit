@@ -272,4 +272,77 @@ class Database {
             }
         }
     }
+
+    // admin functies
+    fun getEvent(eventId: Int): Event? {
+        val query = "SELECT * FROM Events WHERE id = ?"
+        var event: Event? = null
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, eventId)
+                stmt.executeQuery().use { rs ->
+                    if (rs.next()) {
+                        event = Event(
+                            id = rs.getInt("ID"),
+                            name = rs.getString("name"),
+                            date = rs.getString("date"),
+                            municipality = rs.getString("municipality"),
+                            address = rs.getString("address"),
+                            programInfo = rs.getString("pro_info"),
+                            practicalInfo = rs.getString("pra_info"),
+                            description = rs.getString("description")
+                        )
+                    }
+                    event
+                }
+            }
+        }
+    }
+
+    fun addEvent(event: Event) {
+        val query = "INSERT INTO Events (name, date, municipality, address, pro_info, pra_info, description) VALUES (?, ?, ?, ?, ?, ?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setString(1, event.name)
+                stmt.setString(2, event.date)
+                stmt.setString(3, event.municipality)
+                stmt.setString(4, event.address)
+                stmt.setString(5, event.programInfo)
+                stmt.setString(6, event.practicalInfo)
+                stmt.setString(7, event.description)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun updateEvent(event: Event) {
+        val query = "UPDATE Events SET name = ?, date = ?, municipality = ?, address = ?, pro_info = ?, pra_info = ?, description = ? WHERE id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setString(1, event.name)
+                stmt.setString(2, event.date)
+                stmt.setString(3, event.municipality)
+                stmt.setString(4, event.address)
+                stmt.setString(5, event.programInfo)
+                stmt.setString(6, event.practicalInfo)
+                stmt.setString(7, event.description)
+                stmt.setInt(8, event.id)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun deleteEvent(eventId: Int) {
+        val query = "DELETE FROM Events WHERE id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, eventId)
+                stmt.executeUpdate()
+            }
+        }
+    }
 }

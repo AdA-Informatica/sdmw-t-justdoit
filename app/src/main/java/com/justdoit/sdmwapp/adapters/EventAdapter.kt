@@ -8,6 +8,7 @@ import android.widget.BaseAdapter
 import android.widget.TextView
 import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.models.Event
+import java.lang.String.format
 
 class EventAdapter(
     private val context: Context,
@@ -37,7 +38,7 @@ class EventAdapter(
         view.findViewById<TextView>(R.id.tv_event_item).text = context.getString(
             R.string.event_item,
             events[position].name,
-            events[position].date,
+            events[position].date.split("-").let { format("%s-%s-%s", it[2], it[1], it[0]) },
             events[position].municipality
         )
 
