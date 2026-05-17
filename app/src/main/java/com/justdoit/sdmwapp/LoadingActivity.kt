@@ -26,7 +26,9 @@ class LoadingActivity : AppCompatActivity() {
             var user: User? = null
 
             // gebruiker ophalen uit database
-            if (login != null && password != null) { user = Database().loginUser(login, password) }
+            try {
+                if (login != null && password != null) { user = Database().loginUser(login, password) }
+            } catch (e: Exception) { e.printStackTrace() }
 
             // api laden
             Api(this@LoadingActivity) { gemeenten ->

@@ -1,14 +1,15 @@
 package com.justdoit.sdmwapp
 
+import android.service.notification.Condition.newId
 import com.justdoit.sdmwapp.models.Event
 import com.justdoit.sdmwapp.models.User
 import java.sql.Connection
 import java.sql.DriverManager
 
 class Database {
-    val url = "jdbc:mysql://db.adainforma.tk:3306/sdmw_justdoit_bp3"
-    val username = "sdmw_justdoit_bp3"
-    val password = "Axo5p7$9"
+    val url = DatabaseConfig.URL
+    val username = DatabaseConfig.USERNAME
+    val password = DatabaseConfig.PASSWORD
 
 
     init {
@@ -38,8 +39,6 @@ class Database {
         } else { "" }
 
         val query = "SELECT * FROM Events$filters ORDER BY ID DESC LIMIT $safeLimit"
-
-        println(query)
 
         return getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
@@ -75,8 +74,6 @@ class Database {
         val query = "SELECT * FROM Events WHERE id IN " +
                 "(SELECT eid FROM Users_Events WHERE uid = ?) " +
                 "ORDER BY date DESC LIMIT 6; "
-
-        println(query)
 
         return getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
@@ -342,6 +339,81 @@ class Database {
             db.prepareStatement(query).use { stmt ->
                 stmt.setInt(1, eventId)
                 stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun getGroupLeaders(): HashMap<Int, String> {
+        val query = "SELECT group_id, login FROM Users WHERE permissions='begeleider' GROUP BY group_id LIMIT 30;"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.executeQuery().use { rs ->
+                    val groups = hashMapOf<Int, String>()
+                    while (rs.next()) {
+                        groups[rs.getInt("group_id")] = rs.getString("login")
+                    }
+                    groups
+                }
+            }
+        }
+    }
+
+    fun getNewGroupId(): Int {
+        val query = "SELECT COALESCE(MAX(group_id), 0) + 1 AS id FROM Users"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.executeQuery().use { rs ->
+                    if (rs.next()) {
+                        rs.getInt("id")
+                    } else {
+                        0
+                    }
+                }
+            }
+        }
+    }
+
+    fun addGroup(users: MutableList<User>) {
+        users.forEach { user ->
+            val query = "INSERT INTO Users (login, password, permissions, group_id) " +
+                "VALUES (?, ?, ?, ?)"
+
+            getConnection().use { db ->
+                db.prepareStatement(query).use { stmt ->
+                    stmt.setString(1, user.login)
+                    stmt.setString(2, user.password)
+                    stmt.setString(3, user.permissions)
+                    stmt.setInt(4, user.groupId!!)
+                    stmt.executeUpdate()
+                }
+            }
+        }
+    }
+    fun deleteGroup(groupId: Int) {
+        val query = "DELETE FROM Users WHERE group_id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, groupId)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun getContactForms(): MutableMap<String, String> {
+        val query = "SELECT name, email FROM Contact"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.executeQuery().use { rs ->
+                    val forms = mutableMapOf<String, String>()
+                    while (rs.next()) {
+                        forms[rs.getString("name")] = rs.getString("email")
+                    }
+                    forms
+                }
             }
         }
     }

@@ -39,6 +39,10 @@
     <string name="filter_button">Filter</string>
     <string name="event_item">%1$s - %2$s - %3$s</string>
 
+    <string name="group_item">Groupid: %1$s - Begeleider: %2$s</string>
+    <string name="member_item">Naam: %1$s</string>
+    <string name="contact_form_item">Naam: %1$s - Email: %2$s</string>
+
     <string name="filter_title">Filter</string>
     <string name="filter_gemeente_hint">Gemeente</string>
     <string name="filter_datum_hint">Datum</string>
@@ -91,6 +95,8 @@
     <string name="interest_saved_message">Interesse opgeslagen</string>
     <string name="contact_form_sent_message">Contactformulier verzonden</string>
 
+    <string name="contact_forms_button">Contact Formulieren</string>
+
     <string name="logout_button">Uitloggen</string>
     <string name="logout_success_message">Je bent uitgelogd</string>
     <string name="already_logged_in">Al ingelogd</string>
@@ -128,5 +134,7 @@
     <string name="naam_persoon_2">Naam persoon 2</string>
     <string name="naam_persoon_1">Naam persoon 1</string>
     <string name="mijn_groep">Mijn Groep</string>
+    <string name="download_template">Download Template</string>
+    <string name="importeer_template_csv">Importeer Template CSV</string>
 
 </resources>
