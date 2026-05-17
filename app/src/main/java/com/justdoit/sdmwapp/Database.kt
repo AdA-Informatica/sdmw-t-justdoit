@@ -1,5 +1,6 @@
 package com.justdoit.sdmwapp
 
+import android.service.notification.Condition.newId
 import com.justdoit.sdmwapp.models.Event
 import com.justdoit.sdmwapp.models.User
 import java.sql.Connection
@@ -39,8 +40,6 @@ class Database {
 
         val query = "SELECT * FROM Events$filters ORDER BY ID DESC LIMIT $safeLimit"
 
-        println(query)
-
         return getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
                 var paramIndex = 1
@@ -75,8 +74,6 @@ class Database {
         val query = "SELECT * FROM Events WHERE id IN " +
                 "(SELECT eid FROM Users_Events WHERE uid = ?) " +
                 "ORDER BY date DESC LIMIT 6; "
-
-        println(query)
 
         return getConnection().use { db ->
             db.prepareStatement(query).use { stmt ->
@@ -362,16 +359,33 @@ class Database {
         }
     }
 
+    fun getNewGroupId(): Int {
+        val query = "SELECT COALESCE(MAX(group_id), 0) + 1 AS id FROM Users"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.executeQuery().use { rs ->
+                    if (rs.next()) {
+                        rs.getInt("id")
+                    } else {
+                        0
+                    }
+                }
+            }
+        }
+    }
+
     fun addGroup(users: MutableList<User>) {
         users.forEach { user ->
             val query = "INSERT INTO Users (login, password, permissions, group_id) " +
-                "VALUES (?, ?, ?, (SELECT COALESCE(MAX(group_id), 0) + 1 FROM Users))"
+                "VALUES (?, ?, ?, ?)"
 
             getConnection().use { db ->
                 db.prepareStatement(query).use { stmt ->
                     stmt.setString(1, user.login)
                     stmt.setString(2, user.password)
                     stmt.setString(3, user.permissions)
+                    stmt.setInt(4, user.groupId!!)
                     stmt.executeUpdate()
                 }
             }
