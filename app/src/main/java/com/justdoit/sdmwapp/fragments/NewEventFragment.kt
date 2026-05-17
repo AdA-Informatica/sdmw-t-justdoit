@@ -4,13 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
+import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.models.Event
 import kotlinx.coroutines.Dispatchers
@@ -43,12 +45,21 @@ class NewEventFragment : Fragment() {
 
         val et_event_naam: EditText = view.findViewById(R.id.etEventTitle)
         val et_event_datum: EditText = view.findViewById(R.id.etEventDate)
-        val et_event_gemeente: EditText = view.findViewById(R.id.etEventMunicipality)
+        val et_event_gemeente: AutoCompleteTextView = view.findViewById(R.id.etEventMunicipality)
         val et_event_adres: EditText = view.findViewById(R.id.etEventAddress)
         val mlt_programma_info: EditText = view.findViewById(R.id.etProgramInfo)
         val mlt_practische_info: EditText = view.findViewById(R.id.etPracticalInfo)
         val mlt_description: EditText = view.findViewById(R.id.etEventDescription)
 
+        // AutoCompleteTextView voor gemeente van de layout
+        val gemeenten = (activity as? MainActivity)?.gemeenten!!
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_dropdown_item_1line,
+            gemeenten
+        )
+        // stel de adapter in op de AutoCompleteTextView
+        et_event_gemeente.setAdapter(adapter)
 
 
         if (event != null) {

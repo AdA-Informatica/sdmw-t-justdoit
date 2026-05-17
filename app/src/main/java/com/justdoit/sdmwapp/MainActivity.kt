@@ -20,7 +20,7 @@ import com.justdoit.sdmwapp.models.User
 
 class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterFragment.LoginListener {
     var user: User? = null
-    lateinit var gemeente: ArrayList<String>
+    lateinit var gemeenten: ArrayList<String>
     lateinit var bottomNav: BottomNavigationView
     val fm: FragmentManager = supportFragmentManager
 
@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
         // gebruiker en gemeenten ophalen uit intent van loading activity
         user = intent.getSerializableExtra("user") as? User
-        gemeente = intent.getStringArrayListExtra("gemeenten") as ArrayList<String>
+        gemeenten = intent.getStringArrayListExtra("gemeenten") as ArrayList<String>
 
         // laad de navigatie menu logica
         bottomNav = findViewById(R.id.bn_bottom_nav_menu)
