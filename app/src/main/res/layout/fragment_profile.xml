@@ -73,7 +73,7 @@
                         android:text="@string/profile_badge_one"
                         android:textAlignment="center"
                         android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/gray" />
 
                 <TextView
                         android:id="@+id/badgeTwo"
@@ -87,7 +87,7 @@
                         android:text="@string/profile_badge_two"
                         android:textAlignment="center"
                         android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/gray" />
 
                 <TextView
                         android:id="@+id/badgeThree"
@@ -100,7 +100,7 @@
                         android:text="@string/profile_badge_three"
                         android:textAlignment="center"
                         android:textAppearance="@style/TextAppearance.SdmwApp.Text"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/gray" />
 
             </LinearLayout>
 

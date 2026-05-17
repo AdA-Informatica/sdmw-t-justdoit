@@ -9,8 +9,10 @@ import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.SimpleAdapter
+import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
+import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.models.User
 import kotlinx.coroutines.Dispatchers
@@ -73,7 +75,11 @@ class GroupFragment : Fragment() {
                 e.printStackTrace()
             }
         }
-        
+
+        view.findViewById<AppCompatButton>(R.id.btnLogoutGroup).setOnClickListener {
+            (activity as? MainActivity)?.logout()
+        }
+
         return view
     }
     

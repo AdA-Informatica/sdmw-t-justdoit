@@ -98,12 +98,30 @@ class Database {
                             )
                         )
                     }
-
                     events
                 }
             }
         }
 }
+
+    fun getUserBadges(userId: Int): HashMap<String, Int> {
+        val query = "SELECT * FROM Badges WHERE id IN " +
+                "(SELECT bid FROM Users_Badges WHERE uid = ?)"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+
+                stmt.executeQuery().use { rs ->
+                    val badges = hashMapOf<String, Int>()
+                    while (rs.next()) {
+                        badges[rs.getString("name")] = rs.getInt("id")
+                    }
+                    badges
+                }
+            }
+        }
+    }
 
     fun registerForEvent(userId: Int, eventId: Int) {
         val query = "INSERT INTO Users_Events (uid, eid) VALUES (?, ?)"
@@ -200,6 +218,19 @@ class Database {
         }
     }
 
+    // begeleider functies
+    fun registerGroupForEvent(groupId: Int, eventId: Int) {
+        val query = "INSERT IGNORE INTO Users_Events (uid, eid) " +
+                "SELECT id, ? FROM Users WHERE group_id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, eventId)
+                stmt.setInt(2, groupId)
+                stmt.executeUpdate()
+            }
+        }
+    }
     fun getMembers(groupId: Int): MutableList<User> {
         val query = "SELECT * FROM Users WHERE group_id = ?"
 
@@ -226,6 +257,18 @@ class Database {
 
                     users
                 }
+            }
+        }
+    }
+
+    fun addUserBadge(badgeId: Int, userId: Int) {
+        val query = "INSERT INTO Users_Badges (uid, bid) VALUES (?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.setInt(2, badgeId)
+                stmt.executeUpdate()
             }
         }
     }

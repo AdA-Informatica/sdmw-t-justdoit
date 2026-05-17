@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
+import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.models.Event
 import kotlinx.coroutines.Dispatchers
@@ -57,13 +58,22 @@ class EventDetailFragment : Fragment() {
                 .text = event.description
         }
 
+        // Als de gebruiker lid is van een groep en niet de begeleider is, is de knop niet zichtbaar
+        if ((activity as MainActivity).user!!.permissions != "begeleider" && (activity as MainActivity).user!!.groupId != null) {
+            view.findViewById<AppCompatButton>(R.id.btnShowInterest).visibility = View.GONE
+        }
+
         view.findViewById<AppCompatButton>(R.id.btnShowInterest).setOnClickListener {
             it.isEnabled = false
             it.background = resources.getDrawable(R.drawable.btn_disabled_shape, null)
             Toast.makeText(requireContext(),"Aangemeld", Toast.LENGTH_SHORT).show()
             lifecycleScope.launch(Dispatchers.IO) {
                 try {
-                    Database().registerForEvent(userId!!, event!!.id)
+                    if ((activity as MainActivity).user!!.permissions == "begeleider") {
+                        Database().registerGroupForEvent((activity as MainActivity).user!!.groupId!!, event!!.id)
+                    } else {
+                        Database().registerForEvent(userId!!, event!!.id)
+                    }
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
