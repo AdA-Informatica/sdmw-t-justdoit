@@ -27,7 +27,7 @@
                 android:textAppearance="@style/TextAppearance.SdmwApp.Title"
                 android:textColor="@color/black" />
 
-        <EditText
+        <AutoCompleteTextView
                 android:id="@+id/inputFilterGemeente"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
