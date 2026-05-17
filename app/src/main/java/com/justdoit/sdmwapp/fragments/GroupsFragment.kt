@@ -24,7 +24,7 @@ class GroupsFragment : Fragment() {
     ): View {
         val view: View = inflater.inflate(R.layout.fragment_groups, container, false)
 
-        val lvGroups = view.findViewById<ListView>(R.id.lv_groups)
+        val lvGroups = view.findViewById<ListView>(R.id.lv_contact_forms)
 
         lifecycleScope.launch(Dispatchers.IO) {
             val groups = Database().getGroupLeaders()

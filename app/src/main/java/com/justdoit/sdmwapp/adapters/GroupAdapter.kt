@@ -7,8 +7,6 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.justdoit.sdmwapp.R
-import com.justdoit.sdmwapp.models.Event
-import java.lang.String.format
 
 class GroupAdapter(
     private val context: Context,
@@ -35,7 +33,7 @@ class GroupAdapter(
             view = baseView
         }
 
-        view.findViewById<TextView>(R.id.tv_group_item).text = context.getString(
+        view.findViewById<TextView>(R.id.tv_contact_form_item).text = context.getString(
             R.string.group_item,
             groups.keys.elementAt(position),
             groups.values.elementAt(position)

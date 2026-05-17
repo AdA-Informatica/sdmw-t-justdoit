@@ -35,7 +35,7 @@ class EventAdapter(
             view = baseView
         }
 
-        view.findViewById<TextView>(R.id.tv_group_item).text = context.getString(
+        view.findViewById<TextView>(R.id.tv_contact_form_item).text = context.getString(
             R.string.event_item,
             events[position].name,
             events[position].date.split("-").let { format("%s-%s-%s", it[2], it[1], it[0]) },

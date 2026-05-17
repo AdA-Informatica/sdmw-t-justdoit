@@ -7,9 +7,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.justdoit.sdmwapp.R
-import com.justdoit.sdmwapp.models.Event
 import com.justdoit.sdmwapp.models.User
-import java.lang.String.format
 
 class MemberAdapter(
     private val context: Context,
@@ -36,7 +34,7 @@ class MemberAdapter(
             view = baseView
         }
 
-        view.findViewById<TextView>(R.id.tv_group_item).text = context.getString(
+        view.findViewById<TextView>(R.id.tv_contact_form_item).text = context.getString(
             R.string.member_item,
             memebers[position].login
         )

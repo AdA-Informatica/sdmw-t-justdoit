@@ -26,6 +26,7 @@ class AdminFragment : Fragment() {
         val btnAlleEvents = view.findViewById<Button>(R.id.btnAlleEvents)
         val btnNieuweGroep = view.findViewById<Button>(R.id.btnNieuweGroep)
         val btnAlleGroepen = view.findViewById<Button>(R.id.btnAlleGroepen)
+        val btnContactForms = view.findViewById<Button>(R.id.btnContactForms)
         val btnLogoutAdmin = view.findViewById<Button>(R.id.btnLogoutAdmin)
 
         btnNieuweEvent.setOnClickListener {
@@ -60,6 +61,13 @@ class AdminFragment : Fragment() {
         btnAlleGroepen.setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fl_fragment_container, GroupsFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+
+        btnContactForms.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fl_fragment_container, ContactFormsFragment())
                 .addToBackStack(null)
                 .commit()
         }

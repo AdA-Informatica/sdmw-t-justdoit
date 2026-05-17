@@ -7,9 +7,9 @@ import java.sql.Connection
 import java.sql.DriverManager
 
 class Database {
-    val url = "jdbc:mysql://db.adainforma.tk:3306/sdmw_justdoit_bp3"
-    val username = "sdmw_justdoit_bp3"
-    val password = "Axo5p7$9"
+    val url = DatabaseConfig.URL
+    val username = DatabaseConfig.USERNAME
+    val password = DatabaseConfig.PASSWORD
 
 
     init {
@@ -391,7 +391,6 @@ class Database {
             }
         }
     }
-
     fun deleteGroup(groupId: Int) {
         val query = "DELETE FROM Users WHERE group_id = ?"
 
@@ -399,6 +398,22 @@ class Database {
             db.prepareStatement(query).use { stmt ->
                 stmt.setInt(1, groupId)
                 stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun getContactForms(): MutableMap<String, String> {
+        val query = "SELECT name, email FROM Contact"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.executeQuery().use { rs ->
+                    val forms = mutableMapOf<String, String>()
+                    while (rs.next()) {
+                        forms[rs.getString("name")] = rs.getString("email")
+                    }
+                    forms
+                }
             }
         }
     }
