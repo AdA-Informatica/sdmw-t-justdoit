@@ -8,6 +8,7 @@ import com.justdoit.sdmwapp.models.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.ArrayList
 
 class LoadingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,15 +28,21 @@ class LoadingActivity : AppCompatActivity() {
             // gebruiker ophalen uit database
             if (login != null && password != null) { user = Database().loginUser(login, password) }
 
-            // intent maken
-            val intent = Intent(this@LoadingActivity, MainActivity::class.java)
+            // api laden
+            Api(this@LoadingActivity) { gemeenten ->
+                // intent maken
+                val intent = Intent(this@LoadingActivity, MainActivity::class.java)
 
-            // gebruiker toevoegen aan intent
-            intent.putExtra("user", user)
+                // gemeenten toevoegen aan intent en omzetten naar ArrayList
+                intent.putStringArrayListExtra("gemeenten", gemeenten as ArrayList<String>)
 
-            // intent starten en lifecycle stoppen
-            startActivity(intent)
-            finish()
+                // gebruiker toevoegen aan intent
+                intent.putExtra("user", user)
+
+                // intent starten en lifecycle stoppen
+                startActivity(intent)
+                finish()
+            }
         }
     }
 }
