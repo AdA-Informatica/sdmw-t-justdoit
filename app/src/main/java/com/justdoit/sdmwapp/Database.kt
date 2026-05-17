@@ -117,7 +117,7 @@ class Database {
         }
     }
 // users
-fun loginUser(login: String, password: String): User {
+    fun loginUser(login: String, password: String): User {
     val query = "SELECT * FROM Users WHERE login = ? AND password = ?"
 
     return getConnection().use { db ->
@@ -196,6 +196,36 @@ fun loginUser(login: String, password: String): User {
                 stmt.setString(2, name)
                 stmt.setString(3, email)
                 stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun getMembers(groupId: Int): MutableList<User> {
+        val query = "SELECT * FROM Users WHERE group_id = ?"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, groupId)
+
+                stmt.executeQuery().use { rs ->
+                    val users = mutableListOf<User>()
+                    while (rs.next()) {
+                        val rawGroupId = rs.getInt("group_id")
+                        val groupId = if (rs.wasNull()) null else rawGroupId
+
+                        users.add(
+                            User(
+                                id = rs.getInt("id"),
+                                login = rs.getString("login"),
+                                password = rs.getString("password"),
+                                permissions = rs.getString("permissions"),
+                                groupId = groupId
+                            )
+                        )
+                    }
+
+                    users
+                }
             }
         }
     }
