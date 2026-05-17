@@ -113,11 +113,19 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
         // Daarna juiste knop tonen
         if (user?.permissions == "admin") {
-            // Admin ziet: Info | Events | Admin
+            // Admin ziet: Admin
             bottomNav.menu.findItem(R.id.bni_5_admin).isVisible = true
             bottomNav.menu.findItem(R.id.bni_5_admin).isEnabled = true
-        } else if (user?.groupId != null) {
+            bottomNav.menu.findItem(R.id.bni_4_group).isVisible = false
+            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = false
+        } else if (user?.permissions == "begeleider") {
             // Groep/begeleider ziet: Info | Events | Groep
+            bottomNav.menu.findItem(R.id.bni_4_group).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = true
+        } else if (user?.groupId != null) {
+            // Groep/begeleider ziet: Info | Events | Profiel | Groep
+            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_3_profile).isEnabled = true
             bottomNav.menu.findItem(R.id.bni_4_group).isVisible = true
             bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = true
         } else if (user != null) {
@@ -162,7 +170,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
             R.id.bni_4_group -> {
                 fm.beginTransaction()
-                    .replace(R.id.fl_fragment_container, GroupFragment())
+                    .replace(R.id.fl_fragment_container, GroupFragment.newInstance(user!!.groupId!!))
                     .commit()
                 return true
             }
