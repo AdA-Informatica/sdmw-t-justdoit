@@ -40,6 +40,7 @@
     <string name="event_item">%1$s - %2$s - %3$s</string>
 
     <string name="group_item">Groupid: %1$s - Begeleider: %2$s</string>
+    <string name="member_item">Naam: %1$s</string>
 
     <string name="filter_title">Filter</string>
     <string name="filter_gemeente_hint">Gemeente</string>
@@ -130,5 +131,7 @@
     <string name="naam_persoon_2">Naam persoon 2</string>
     <string name="naam_persoon_1">Naam persoon 1</string>
     <string name="mijn_groep">Mijn Groep</string>
+    <string name="download_template">Download Template</string>
+    <string name="importeer_template_csv">Importeer Template CSV</string>
 
 </resources>

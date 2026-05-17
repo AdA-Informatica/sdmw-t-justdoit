@@ -30,7 +30,7 @@ class GroupAdapter(
         if (baseView == null) {
             view = LayoutInflater
                 .from(context)
-                .inflate( R.layout.list_item_event, parrent, false)
+                .inflate( R.layout.list_item_group, parrent, false)
         } else {
             view = baseView
         }

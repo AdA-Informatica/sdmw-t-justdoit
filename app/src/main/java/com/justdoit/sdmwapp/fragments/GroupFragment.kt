@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
 import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
+import com.justdoit.sdmwapp.adapters.MemberAdapter
 import com.justdoit.sdmwapp.models.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -42,18 +43,13 @@ class GroupFragment : Fragment() {
             try {
                 // en filter ze op basis van de filters die zijn meegegeven aan deze fragment
                 val members: MutableList<User> = Database().getMembers(groupId)
-                    // filter de begeleiders eruit zodat alleen de normale members overblijven
-                    .filter { it.permissions != "begeleider" } as MutableList<User>
 
                 // zet ze in de Listview met een custom adapter in de main thread
                 withContext(Dispatchers.Main) {
                     val listView = view.findViewById<ListView>(R.id.lv_group_members)
                     // maakt een adapter aan die de login van elke member in een lijst zet en deze aan de listview koppelt
-                    val adapter = ArrayAdapter(
-                        requireContext(),
-                        android.R.layout.simple_list_item_1,
-                        members.map { it.login }
-                    )
+                    val adapter = MemberAdapter(requireContext(), members)
+
                     // zet de adapter op de listview zodat deze de logins van de members weergeeft
                     listView.adapter = adapter
 
