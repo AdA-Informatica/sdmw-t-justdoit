@@ -20,6 +20,7 @@ import com.justdoit.sdmwapp.models.User
 
 class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterFragment.LoginListener {
     var user: User? = null
+    lateinit var gemeente: ArrayList<String>
     lateinit var bottomNav: BottomNavigationView
     val fm: FragmentManager = supportFragmentManager
 
@@ -34,8 +35,9 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
             insets
         }
 
-        // Try to get user from intent if passed from LoadingActivity
+        // gebruiker en gemeenten ophalen uit intent van loading activity
         user = intent.getSerializableExtra("user") as? User
+        gemeente = intent.getStringArrayListExtra("gemeenten") as ArrayList<String>
 
         // laad de navigatie menu logica
         bottomNav = findViewById(R.id.bn_bottom_nav_menu)
@@ -43,7 +45,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
         // configureer de navigatie menu op basis van de bevoegdheid van de gebruiker
         configureBottomNav()
 
-        // navigeer naar de juiste pagina gebaseerd op welk menu item is geselecteerd
+        // navigeer naar de juiste pagina gebaseerd op welk menu-item is geselecteerd
         bottomNav.setOnItemSelectedListener { navigate(it) }
 
         // laad de juiste fragment op basis van of de gebruiker is ingelogd of niet
