@@ -30,17 +30,17 @@
                 android:id="@+id/btnDownloadTemplate"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Download Template"
+                android:text="@string/download_template"
                 android:textColor="#FFFFFF"
                 android:backgroundTint="#55712B"
                 android:layout_weight="1"
                 android:layout_marginRight="32dp" />
 
         <Button
-                android:id="@+id/btnDownloadTemplate2"
+                android:id="@+id/btnImportTemplate"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Importeer Template"
+                android:text="@string/importeer_template_csv"
                 android:textColor="#FFFFFF"
                 android:backgroundTint="#55712B"
                 android:layout_weight="1" />
