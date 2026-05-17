@@ -98,12 +98,30 @@ class Database {
                             )
                         )
                     }
-
                     events
                 }
             }
         }
 }
+
+    fun getUserBadges(userId: Int): HashMap<String, Int> {
+        val query = "SELECT * FROM Badges WHERE id IN " +
+                "(SELECT bid FROM Users_Badges WHERE uid = ?)"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+
+                stmt.executeQuery().use { rs ->
+                    val badges = hashMapOf<String, Int>()
+                    while (rs.next()) {
+                        badges[rs.getString("name")] = rs.getInt("id")
+                    }
+                    badges
+                }
+            }
+        }
+    }
 
     fun registerForEvent(userId: Int, eventId: Int) {
         val query = "INSERT INTO Users_Events (uid, eid) VALUES (?, ?)"
@@ -117,7 +135,7 @@ class Database {
         }
     }
 // users
-fun loginUser(login: String, password: String): User {
+    fun loginUser(login: String, password: String): User {
     val query = "SELECT * FROM Users WHERE login = ? AND password = ?"
 
     return getConnection().use { db ->
@@ -195,6 +213,134 @@ fun loginUser(login: String, password: String): User {
                 stmt.setInt(1, userId)
                 stmt.setString(2, name)
                 stmt.setString(3, email)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    // begeleider functies
+    fun registerGroupForEvent(groupId: Int, eventId: Int) {
+        val query = "INSERT IGNORE INTO Users_Events (uid, eid) " +
+                "SELECT id, ? FROM Users WHERE group_id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, eventId)
+                stmt.setInt(2, groupId)
+                stmt.executeUpdate()
+            }
+        }
+    }
+    fun getMembers(groupId: Int): MutableList<User> {
+        val query = "SELECT * FROM Users WHERE group_id = ?"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, groupId)
+
+                stmt.executeQuery().use { rs ->
+                    val users = mutableListOf<User>()
+                    while (rs.next()) {
+                        val rawGroupId = rs.getInt("group_id")
+                        val groupId = if (rs.wasNull()) null else rawGroupId
+
+                        users.add(
+                            User(
+                                id = rs.getInt("id"),
+                                login = rs.getString("login"),
+                                password = rs.getString("password"),
+                                permissions = rs.getString("permissions"),
+                                groupId = groupId
+                            )
+                        )
+                    }
+
+                    users
+                }
+            }
+        }
+    }
+
+    fun addUserBadge(badgeId: Int, userId: Int) {
+        val query = "INSERT INTO Users_Badges (uid, bid) VALUES (?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, userId)
+                stmt.setInt(2, badgeId)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    // admin functies
+    fun getEvent(eventId: Int): Event? {
+        val query = "SELECT * FROM Events WHERE id = ?"
+        var event: Event? = null
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, eventId)
+                stmt.executeQuery().use { rs ->
+                    if (rs.next()) {
+                        event = Event(
+                            id = rs.getInt("ID"),
+                            name = rs.getString("name"),
+                            date = rs.getString("date"),
+                            municipality = rs.getString("municipality"),
+                            address = rs.getString("address"),
+                            programInfo = rs.getString("pro_info"),
+                            practicalInfo = rs.getString("pra_info"),
+                            description = rs.getString("description")
+                        )
+                    }
+                    event
+                }
+            }
+        }
+    }
+
+    fun addEvent(event: Event) {
+        val query = "INSERT INTO Events (name, date, municipality, address, pro_info, pra_info, description) VALUES (?, ?, ?, ?, ?, ?, ?)"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setString(1, event.name)
+                stmt.setString(2, event.date)
+                stmt.setString(3, event.municipality)
+                stmt.setString(4, event.address)
+                stmt.setString(5, event.programInfo)
+                stmt.setString(6, event.practicalInfo)
+                stmt.setString(7, event.description)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun updateEvent(event: Event) {
+        val query = "UPDATE Events SET name = ?, date = ?, municipality = ?, address = ?, pro_info = ?, pra_info = ?, description = ? WHERE id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setString(1, event.name)
+                stmt.setString(2, event.date)
+                stmt.setString(3, event.municipality)
+                stmt.setString(4, event.address)
+                stmt.setString(5, event.programInfo)
+                stmt.setString(6, event.practicalInfo)
+                stmt.setString(7, event.description)
+                stmt.setInt(8, event.id)
+                stmt.executeUpdate()
+            }
+        }
+    }
+
+    fun deleteEvent(eventId: Int) {
+        val query = "DELETE FROM Events WHERE id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, eventId)
                 stmt.executeUpdate()
             }
         }

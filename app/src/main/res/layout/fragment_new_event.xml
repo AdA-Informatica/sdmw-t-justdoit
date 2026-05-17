@@ -24,69 +24,84 @@
             android:layout_marginBottom="24dp" />
 
         <EditText
-            android:id="@+id/etEventTitle"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Titel"
-            android:backgroundTint="#55712B"
-            android:inputType="text"
-            android:layout_marginBottom="14dp" />
+                android:id="@+id/etEventTitle"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Titel"
+                android:backgroundTint="#55712B"
+                android:inputType="text"
+                android:layout_marginBottom="14dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
 
         <EditText
-            android:id="@+id/etEventDate"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Datum"
-            android:backgroundTint="#55712B"
-            android:inputType="date"
-            android:layout_marginBottom="14dp" />
+                android:id="@+id/etEventDate"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Datum"
+                android:backgroundTint="#55712B"
+                android:inputType="date"
+                android:layout_marginBottom="14dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
+
+        <AutoCompleteTextView
+                android:id="@+id/etEventMunicipality"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Gemeente"
+                android:backgroundTint="#55712B"
+                android:inputType="text"
+                android:layout_marginBottom="14dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
 
         <EditText
-            android:id="@+id/etEventMunicipality"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Gemeente"
-            android:backgroundTint="#55712B"
-            android:inputType="text"
-            android:layout_marginBottom="14dp" />
+                android:id="@+id/etEventAddress"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Adres"
+                android:backgroundTint="#55712B"
+                android:inputType="textPostalAddress"
+                android:layout_marginBottom="14dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
 
         <EditText
-            android:id="@+id/etEventAddress"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Adres"
-            android:backgroundTint="#55712B"
-            android:inputType="textPostalAddress"
-            android:layout_marginBottom="14dp" />
+                android:id="@+id/etProgramInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Programma info"
+                android:backgroundTint="#55712B"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:layout_marginBottom="14dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
 
         <EditText
-            android:id="@+id/etEventType"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:hint="Type"
-            android:backgroundTint="#55712B"
-            android:inputType="text"
-            android:layout_marginBottom="14dp" />
+                android:id="@+id/etPracticalInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Praktische info"
+                android:backgroundTint="#55712B"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:layout_marginBottom="24dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
 
         <EditText
-            android:id="@+id/etProgramInfo"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:hint="Programma info"
-            android:backgroundTint="#55712B"
-            android:gravity="top"
-            android:inputType="textMultiLine"
-            android:layout_marginBottom="14dp" />
-
-        <EditText
-            android:id="@+id/etPracticalInfo"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:hint="Praktische info"
-            android:backgroundTint="#55712B"
-            android:gravity="top"
-            android:inputType="textMultiLine"
-            android:layout_marginBottom="24dp" />
+                android:id="@+id/etEventDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Beschrijving"
+                android:backgroundTint="#55712B"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:layout_marginBottom="24dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
 
         <Button
             android:id="@+id/btnSaveEvent"

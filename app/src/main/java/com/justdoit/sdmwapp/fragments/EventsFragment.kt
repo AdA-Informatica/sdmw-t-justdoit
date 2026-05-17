@@ -7,9 +7,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ListView
 import android.widget.ProgressBar
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
+import com.justdoit.sdmwapp.MainActivity
 import com.justdoit.sdmwapp.R
 import com.justdoit.sdmwapp.adapters.EventAdapter
 import com.justdoit.sdmwapp.models.Event
@@ -75,6 +77,15 @@ class EventsFragment : Fragment() {
                             .commit()
                     }
 
+                    if ((activity as? MainActivity)?.user?.permissions == "admin") {
+                        listView.setOnItemLongClickListener { _, _, position, _ ->
+                            val selectedEvent = events[position]
+                            eventDialogMenu(selectedEvent)
+                            true
+                        }
+
+                    }
+
 
                 }
             } catch (e: Exception) {
@@ -82,6 +93,45 @@ class EventsFragment : Fragment() {
             }
         }
         return view
+    }
+
+    fun eventDialogMenu(event: Event) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Event opties")
+            .setMessage("Wat wil je doen met dit event?")
+            .setNegativeButton("Bewerken") { _, _ ->
+                parentFragmentManager.beginTransaction()
+                    .replace(
+                        R.id.fl_fragment_container,
+                        NewEventFragment.newInstance(event)
+                    )
+                    .commit()
+            }
+            .setPositiveButton("Verwijderen") { _, _ ->
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Verwijderen")
+                    .setMessage("Weet je zeker dat je dit event wilt verwijderen?")
+                    .setPositiveButton("Ja") { _, _ ->
+                        // perform DB delete on background thread
+                        lifecycleScope.launch(Dispatchers.IO) {
+                            Database().deleteEvent(event.id)
+                            withContext(Dispatchers.Main) {
+                                // reload the EventsFragment
+                                parentFragmentManager.beginTransaction()
+                                    .replace(
+                                        R.id.fl_fragment_container,
+                                        newInstance(userId, filter1 ?: "", filter2 ?: "", filter3 ?: "")
+                                    )
+                                    .commit()
+                            }
+                        }
+                    }
+                    .setNegativeButton("Nee", null)
+                    .show()
+            }
+            .show()
+
+
     }
 
     companion object {

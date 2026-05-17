@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ListView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
 import androidx.lifecycle.lifecycleScope
 import com.justdoit.sdmwapp.Database
@@ -44,10 +45,35 @@ class ProfileFragment : Fragment() {
         lifecycleScope.launch(Dispatchers.IO) {
             try {
                 val events: List<Event> = Database().getUserEvents(user!!.id)
+                val badges: HashMap<String, Int> = Database().getUserBadges(user!!.id)
 
                 withContext(Dispatchers.Main) {
                     val listView = view.findViewById<ListView>(R.id.lv_user_events)
                     listView.adapter = EventAdapter(requireContext(), events)
+
+                    val badge1: TextView = view.findViewById(R.id.badgeOne)
+                    val badge2: TextView = view.findViewById(R.id.badgeTwo)
+                    val badge3: TextView = view.findViewById(R.id.badgeThree)
+
+                    // maak de badges zwart als de gebruiker ze heeft
+                    if (badges.containsKey("Starter")) badge1
+                        .setTextColor(resources.getColor(R.color.black))
+                    if (badges.containsKey("Teamwork")) badge2
+                        .setTextColor(resources.getColor(R.color.black))
+                    if (badges.containsKey("Discipline")) badge3
+                        .setTextColor(resources.getColor(R.color.black))
+
+                    if ((activity as MainActivity).user?.permissions == "begeleider") {
+                        badge1.setOnClickListener {
+                            grandBadgeAlert("Starter", 1)
+                        }
+                        badge2.setOnClickListener {
+                            grandBadgeAlert("Teamwork", 2)
+                        }
+                        badge3.setOnClickListener {
+                            grandBadgeAlert("Discipline", 3)
+                        }
+                    }
 
                     listView.setOnItemClickListener { _, _, position, _ ->
                         val selectedEvent = events[position]
@@ -66,7 +92,8 @@ class ProfileFragment : Fragment() {
 
         view.findViewById<AppCompatButton>(R.id.btnContactProfile).setOnClickListener {
             parentFragmentManager.beginTransaction()
-                .replace(R.id.fl_fragment_container, ContactFragment.newInstance(user!!.id))
+                .replace(R.id.fl_fragment_container,
+                    ContactFragment.newInstance(user!!.id))
                 .commit()
         }
 
@@ -76,6 +103,22 @@ class ProfileFragment : Fragment() {
 
         return view
     }
+
+    // Show confirmation dialog and add badge on confirmation.
+    fun grandBadgeAlert(badge: String, badgeId: Int) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Badge: $badge")
+            .setMessage("Deze badge toekennen aan gebruiker.")
+            .setPositiveButton("Ja") { _, _ ->
+                // perform DB write on background thread
+                lifecycleScope.launch(Dispatchers.IO) {
+                    Database().addUserBadge(badgeId, user!!.id)
+                }
+            }
+            .setNegativeButton("Nee", null)
+            .show()
+    }
+
 
     companion object {
         @JvmStatic

@@ -33,7 +33,7 @@ class FilterFragment : Fragment() {
         // AutoCompleteTextView voor gemeente van de layout
         val inputGemeente = view.findViewById<AutoCompleteTextView>(R.id.inputFilterGemeente)
         // Haal de lijst van gemeenten op uit de MainActivity
-        val gemeenten = (requireActivity() as MainActivity).gemeente
+        val gemeenten = (requireActivity() as MainActivity).gemeenten
         // maak een ArrayAdapter van de lijst met gemeenten
         val adapter = ArrayAdapter(
             requireContext(),

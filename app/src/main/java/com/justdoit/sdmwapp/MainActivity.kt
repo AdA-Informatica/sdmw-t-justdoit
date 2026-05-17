@@ -20,7 +20,7 @@ import com.justdoit.sdmwapp.models.User
 
 class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterFragment.LoginListener {
     var user: User? = null
-    lateinit var gemeente: ArrayList<String>
+    lateinit var gemeenten: ArrayList<String>
     lateinit var bottomNav: BottomNavigationView
     val fm: FragmentManager = supportFragmentManager
 
@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
         // gebruiker en gemeenten ophalen uit intent van loading activity
         user = intent.getSerializableExtra("user") as? User
-        gemeente = intent.getStringArrayListExtra("gemeenten") as ArrayList<String>
+        gemeenten = intent.getStringArrayListExtra("gemeenten") as ArrayList<String>
 
         // laad de navigatie menu logica
         bottomNav = findViewById(R.id.bn_bottom_nav_menu)
@@ -115,11 +115,19 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
         // Daarna juiste knop tonen
         if (user?.permissions == "admin") {
-            // Admin ziet: Info | Events | Admin
+            // Admin ziet: Admin
             bottomNav.menu.findItem(R.id.bni_5_admin).isVisible = true
             bottomNav.menu.findItem(R.id.bni_5_admin).isEnabled = true
-        } else if (user?.groupId != null) {
+            bottomNav.menu.findItem(R.id.bni_4_group).isVisible = false
+            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = false
+        } else if (user?.permissions == "begeleider") {
             // Groep/begeleider ziet: Info | Events | Groep
+            bottomNav.menu.findItem(R.id.bni_4_group).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = true
+        } else if (user?.groupId != null) {
+            // Groep/begeleider ziet: Info | Events | Profiel | Groep
+            bottomNav.menu.findItem(R.id.bni_3_profile).isVisible = true
+            bottomNav.menu.findItem(R.id.bni_3_profile).isEnabled = true
             bottomNav.menu.findItem(R.id.bni_4_group).isVisible = true
             bottomNav.menu.findItem(R.id.bni_4_group).isEnabled = true
         } else if (user != null) {
@@ -164,7 +172,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.LoginListener, RegisterF
 
             R.id.bni_4_group -> {
                 fm.beginTransaction()
-                    .replace(R.id.fl_fragment_container, GroupFragment())
+                    .replace(R.id.fl_fragment_container, GroupFragment.newInstance(user!!.groupId!!))
                     .commit()
                 return true
             }
