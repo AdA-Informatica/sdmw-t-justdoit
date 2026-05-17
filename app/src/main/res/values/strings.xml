@@ -39,6 +39,8 @@
     <string name="filter_button">Filter</string>
     <string name="event_item">%1$s - %2$s - %3$s</string>
 
+    <string name="group_item">Groupid: %1$s - Begeleider: %2$s</string>
+
     <string name="filter_title">Filter</string>
     <string name="filter_gemeente_hint">Gemeente</string>
     <string name="filter_datum_hint">Datum</string>

@@ -18,14 +18,34 @@
         android:layout_marginTop="40dp"
         android:layout_marginBottom="30dp" />
 
-    <Button
-        android:id="@+id/btnImportFile"
-        android:layout_width="220dp"
-        android:layout_height="55dp"
-        android:text="Importeer bestand"
-        android:textColor="#FFFFFF"
-        android:backgroundTint="#55712B"
-        android:layout_marginBottom="30dp" />
+    <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp">
+        android:layout_gravity="top"
+        android:layout_marginBottom="32dp">
+
+        <Button
+                android:id="@+id/btnDownloadTemplate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Download Template"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#55712B"
+                android:layout_weight="1"
+                android:layout_marginRight="32dp" />
+
+        <Button
+                android:id="@+id/btnDownloadTemplate2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Importeer Template"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#55712B"
+                android:layout_weight="1" />
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvGroupCodeLabel"

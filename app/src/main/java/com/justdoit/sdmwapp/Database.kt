@@ -345,4 +345,47 @@ class Database {
             }
         }
     }
+
+    fun getGroupLeaders(): HashMap<Int, String> {
+        val query = "SELECT group_id, login FROM Users WHERE permissions='begeleider' GROUP BY group_id LIMIT 30;"
+
+        return getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.executeQuery().use { rs ->
+                    val groups = hashMapOf<Int, String>()
+                    while (rs.next()) {
+                        groups[rs.getInt("group_id")] = rs.getString("login")
+                    }
+                    groups
+                }
+            }
+        }
+    }
+
+    fun addGroup(users: MutableList<User>) {
+        users.forEach { user ->
+            val query = "INSERT INTO Users (login, password, permissions, group_id) " +
+                "VALUES (?, ?, ?, (SELECT COALESCE(MAX(group_id), 0) + 1 FROM Users))"
+
+            getConnection().use { db ->
+                db.prepareStatement(query).use { stmt ->
+                    stmt.setString(1, user.login)
+                    stmt.setString(2, user.password)
+                    stmt.setString(3, user.permissions)
+                    stmt.executeUpdate()
+                }
+            }
+        }
+    }
+
+    fun deleteGroup(groupId: Int) {
+        val query = "DELETE FROM Users WHERE group_id = ?"
+
+        getConnection().use { db ->
+            db.prepareStatement(query).use { stmt ->
+                stmt.setInt(1, groupId)
+                stmt.executeUpdate()
+            }
+        }
+    }
 }
